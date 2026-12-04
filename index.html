@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="MarketFlash" />
-  <title>MarketFlash — Compras Rápidas</title>
+  <title>MarketFlash — Compras Rápidas & Ceia IA</title>
   <style>
     :root {
       --bg-page: #f1f5f9;
@@ -25,6 +25,10 @@
       --red-dark: #b91c1c;
       --red-bg: #fef2f2;
       --red-border: #fca5a5;
+      --amber: #d97706;
+      --amber-dark: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
     }
 
     * {
@@ -348,13 +352,19 @@
       color: var(--red);
     }
 
+    .btn-sm.amber {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber-dark);
+    }
+
     /* ================= HOME / PÁGINA INICIAL ================= */
     .hero-card {
       background: linear-gradient(135deg, #059669 0%, #047857 100%);
       color: #fff;
       border-radius: 20px;
       padding: 18px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       box-shadow: 0 8px 20px rgba(5, 150, 105, 0.22);
     }
 
@@ -408,6 +418,20 @@
       cursor: pointer;
     }
 
+    /* Banner Especial Ceia IA */
+    .ceia-promo-card {
+      background: linear-gradient(135deg, #fef2f2 0%, #fffbeb 100%);
+      border: 1.5px solid #fca5a5;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
     .active-session-card {
       background: var(--green-bg);
       border: 1.5px solid var(--green-border);
@@ -454,6 +478,44 @@
       font-size: 11px;
       color: var(--text-muted);
       font-weight: 600;
+    }
+
+    /* ================= BARRA DE FERRAMENTAS IA ================= */
+    .ai-tools-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .ai-tools-strip::-webkit-scrollbar { display: none; }
+
+    .ai-pill-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 7px 11px;
+      border-radius: 99px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ai-pill-btn.festive {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-dark);
+    }
+
+    .ai-pill-btn.amber {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber-dark);
     }
 
     /* ================= BANNER VOZ / OCR ================= */
@@ -528,7 +590,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
     }
 
@@ -563,6 +625,7 @@
 
     .badge-voz { background: var(--green-bg); color: var(--green-dark); }
     .badge-foto { background: var(--red-bg); color: var(--red); }
+    .badge-ia { background: var(--amber-bg); color: var(--amber-dark); }
     .badge-manual { background: #e2e8f0; color: #334155; }
 
     .cart-item-meta {
@@ -571,16 +634,33 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .price-unit { font-weight: 700; color: var(--green); }
     .price-zero { font-weight: 700; color: var(--red); text-decoration: underline; }
     .price-sub { font-weight: 700; color: #334155; }
 
+    .btn-baratear {
+      margin-top: 5px;
+      border: 1px solid var(--amber-border);
+      background: var(--amber-bg);
+      color: var(--amber-dark);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
     .qty-controls {
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-shrink: 0;
     }
 
     .btn-qty {
@@ -647,6 +727,7 @@
       flex-direction: column;
       justify-content: space-between;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      position: relative;
     }
 
     .shortcut-btn:active {
@@ -871,7 +952,9 @@
 
     .modal-card {
       width: 100%;
-      max-width: 420px;
+      max-width: 430px;
+      max-height: 88vh;
+      overflow-y: auto;
       background: #fff;
       border-radius: 22px;
       padding: 20px;
@@ -899,6 +982,7 @@
       color: var(--text-muted);
       font-weight: 800;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .field-label {
@@ -920,6 +1004,7 @@
       color: var(--text-main);
       outline: none;
       margin-bottom: 12px;
+      background: #fff;
     }
 
     .field-input:focus { border-color: var(--green); }
@@ -940,6 +1025,11 @@
       font-size: 15px;
       font-weight: 800;
       cursor: pointer;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     .btn-danger {
@@ -968,6 +1058,27 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    .ai-result-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .shortcut-manage-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 6px;
+      font-size: 13px;
     }
 
     .toast {
@@ -1017,7 +1128,6 @@
 
       <!-- NOME DA LISTA + CRONÔMETRO + PLACAR DUPLO (EXIBIDO APENAS NA ABA LISTA) -->
       <div id="header-compras-bar" class="header-subbar hidden">
-        <!-- Barra com Nome da Lista Atual (clicável para renomear) -->
         <div class="list-name-bar" onclick="abrirModalRenomearListaAtiva()">
           <div style="display:flex; align-items:center; gap:6px; min-width:0;">
             <span>🛒</span>
@@ -1063,7 +1173,6 @@
 
     <!-- ==================== ABA 0: PÁGINA INICIAL ==================== -->
     <main id="view-inicio" class="main-home">
-      <!-- Card Principal: Iniciar Nova Lista (abre modal para nomear) -->
       <div class="hero-card">
         <div class="hero-kicker">Pronto para ir ao mercado?</div>
         <div class="hero-title">Nova Lista de Compras</div>
@@ -1072,6 +1181,16 @@
           <button class="btn-hero-main" onclick="abrirModalNovaLista()">+ Nova Lista</button>
           <button class="btn-hero-sec" onclick="abrirModalCarteira()">💳 Carteira</button>
         </div>
+      </div>
+
+      <!-- Função IA 1: Planejador de Ceia por Orçamento -->
+      <div class="ceia-promo-card" onclick="abrirModalCeiaIA()">
+        <div style="flex:1;">
+          <div style="font-size:10px; font-weight:800; color:var(--red-dark); text-transform:uppercase;">🎄 Especial Fim de Ano • IA</div>
+          <div style="font-size:14px; font-weight:800; color:var(--text-main); margin:2px 0;">Chef Econômico da Ceia</div>
+          <div style="font-size:11px; color:var(--text-muted); font-weight:600;">Diga quantas pessoas e quanto quer gastar — a IA monta o cardápio e joga a lista no carrinho.</div>
+        </div>
+        <span class="btn-sm" style="background:var(--red); color:#fff; border-color:var(--red); flex-shrink:0;">Montar →</span>
       </div>
 
       <!-- Banner se houver lista em andamento -->
@@ -1118,14 +1237,24 @@
 
       <!-- Atalhos Mais Usados -->
       <div class="section-header">
-        <span class="section-title">Atalhos Rápidos (Começar já)</span>
-        <button class="btn-sm" onclick="mudarAba('COMPRAS')">Ver todos</button>
+        <span class="section-title">Atalhos Rápidos (1 Toque)</span>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-sm green" onclick="abrirModalGerenciarAtalhos()">+ Atalho</button>
+          <button class="btn-sm" onclick="mudarAba('COMPRAS')">Lista</button>
+        </div>
       </div>
       <div id="home-atalhos-grid" class="shortcuts-grid"></div>
     </main>
 
     <!-- ==================== ABA 1: LISTA DE COMPRAS ==================== -->
     <main id="view-compras" class="main hidden">
+      <!-- Barra Rápida de Ferramentas Inteligentes -->
+      <div class="ai-tools-strip">
+        <button class="ai-pill-btn festive" onclick="abrirModalCeiaIA()">🎄 Chef Ceia IA</button>
+        <button class="ai-pill-btn amber" onclick="abrirModalRaioX()">⚖️ Raio-X R$/kg</button>
+        <button class="ai-pill-btn" onclick="abrirModalGerenciarAtalhos()">⚡ + Atalho</button>
+      </div>
+
       <div id="voice-banner" class="voice-banner hidden">
         <div class="voice-banner-title">🔴 Ouvindo... Fale quantidade, item e preço</div>
         <div id="voice-live-text" class="voice-banner-text">Ex: "Dois leites seis e cinquenta"</div>
@@ -1143,15 +1272,18 @@
 
       <div id="carrinho-vazio" class="empty-box">
         <h3>Carrinho vazio</h3>
-        <p>Fale no microfone, fotografe a etiqueta, toque em um atalho ou clique em <strong>Digitar</strong>.</p>
+        <p>Fale no microfone, fotografe a etiqueta, use o <strong>Chef Ceia IA</strong> ou toque em um atalho rápido abaixo.</p>
       </div>
 
       <div id="carrinho-lista" class="cart-list"></div>
 
       <!-- ATALHOS DE 1 TOQUE -->
-      <div class="section-header" style="margin-top: 8px;">
+      <div class="section-header" style="margin-top: 8px; flex-wrap: wrap;">
         <span class="section-title">Adicionar com 1 Toque</span>
-        <input id="filtro-catalogo" class="input-search" type="text" placeholder="Filtrar atalhos..." oninput="renderizarCatalogo()" style="width: 145px;" />
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button class="btn-sm green" style="padding:5px 8px; font-size:11px;" onclick="abrirModalGerenciarAtalhos()">+ Atalho</button>
+          <input id="filtro-catalogo" class="input-search" type="text" placeholder="Filtrar..." oninput="renderizarCatalogo()" style="width: 115px;" />
+        </div>
       </div>
       <div id="catalogo-grid" class="shortcuts-grid"></div>
     </main>
@@ -1189,12 +1321,22 @@
     <!-- ==================== ABA 3: CONFIGURAÇÕES ==================== -->
     <main id="view-config" class="main hidden">
       <div class="filter-box" style="padding: 16px;">
-        <h3 style="font-size:14px; font-weight:800; margin-bottom:6px;">✨ Leitura de Etiqueta por IA (Opcional)</h3>
+        <h3 style="font-size:14px; font-weight:800; margin-bottom:6px;">✨ Inteligência Artificial (Gemini Flash)</h3>
         <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">
-          Por padrão, o app extrai preços da imagem localmente no seu aparelho. Se quiser leitura ultraprecisa usando o Gemini Flash, cole sua chave do Google AI Studio abaixo:
+          Ativa a leitura ultraprecisa de etiquetas por foto, sugestões personalizadas do <strong>Chef Ceia IA</strong>, <strong>Detetive de Substituição</strong> e <strong>Modo Cozinha</strong>:
         </p>
         <input id="input-gemini-key" class="field-input" type="password" placeholder="AIzaSy..." oninput="salvarGeminiKey(this.value)" />
         <p id="status-gemini-key" style="font-size:11px; font-weight:700; color:var(--green-dark);"></p>
+      </div>
+
+      <div class="filter-box" style="padding: 16px;">
+        <div class="section-header" style="margin-bottom:6px;">
+          <h3 style="font-size:14px; font-weight:800;">⚡ Atalhos de 1 Toque</h3>
+          <button class="btn-sm green" onclick="abrirModalGerenciarAtalhos()">Gerenciar</button>
+        </div>
+        <p style="font-size:12px; color:var(--text-muted);">
+          Adicione, edite ou remova seus itens frequentes para montar sua lista com um único toque.
+        </p>
       </div>
     </main>
 
@@ -1218,6 +1360,125 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL: GERENCIAR ATALHOS RÁPIDOS ==================== -->
+  <div id="modal-atalhos" class="modal-backdrop hidden" onclick="if(event.target===this) fecharModais()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="modal-title">⚡ Gerenciar Atalhos (1 Toque)</span>
+        <button type="button" class="btn-close" onclick="fecharModais()">✕</button>
+      </div>
+
+      <form onsubmit="salvarNovoAtalho(event)" style="background:var(--bg-soft); padding:12px; border-radius:14px; border:1px solid var(--border); margin-bottom:14px;">
+        <label class="field-label">Novo Atalho Rápido</label>
+        <input id="atalho-novo-nome" class="field-input" type="text" required placeholder="Ex: Panetone Gotas 400g, Leite 1L..." style="margin-bottom:8px;" />
+        <div style="display:flex; gap:8px; align-items:center;">
+          <input id="atalho-novo-preco" class="field-input mono" type="text" inputmode="decimal" placeholder="Preço R$ (ex: 14,90)" style="margin-bottom:0; flex:1;" />
+          <button type="submit" class="btn-primary" style="width:auto; padding:11px 16px;">+ Salvar</button>
+        </div>
+      </form>
+
+      <div class="section-header">
+        <span id="atalhos-contagem" class="section-title">Seus Atalhos Salvos (0)</span>
+      </div>
+      <div id="lista-gerenciar-atalhos" style="max-height: 240px; overflow-y: auto;"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 1: CHEF ECONÔMICO DE CEIA (IA) ==================== -->
+  <div id="modal-ceia-ia" class="modal-backdrop hidden" onclick="if(event.target===this) fecharModais()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="modal-title">🎄 Chef Econômico da Ceia (IA)</span>
+        <button type="button" class="btn-close" onclick="fecharModais()">✕</button>
+      </div>
+      <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">
+        Informe quantas pessoas vão participar e o teto do orçamento. A IA cria o cardápio e insere os ingredientes direto na sua lista.
+      </p>
+
+      <div class="grid-2">
+        <div>
+          <label class="field-label">Nº de Pessoas</label>
+          <input id="ceia-pessoas" class="field-input mono" type="number" min="1" max="50" value="6" />
+        </div>
+        <div>
+          <label class="field-label">Orçamento Máx (R$)</label>
+          <input id="ceia-orcamento" class="field-input mono" type="text" inputmode="decimal" value="250" />
+        </div>
+      </div>
+
+      <label class="field-label">Preferências / Restrições (Opcional)</label>
+      <input id="ceia-prefs" class="field-input" type="text" placeholder="Ex: Sem uva-passa, prefere pernil, incluir sobremesa..." />
+
+      <div class="quick-pills">
+        <button type="button" class="pill-btn" onclick="document.getElementById('ceia-prefs').value='Ceia econômica com frango/chester e sobremesa'">Econômica</button>
+        <button type="button" class="pill-btn" onclick="document.getElementById('ceia-prefs').value='Churrasco completo de fim de ano'">Churrasco</button>
+        <button type="button" class="pill-btn" onclick="document.getElementById('ceia-prefs').value='Sem uva-passa, com pernil e salpicão'">Sem Passas</button>
+      </div>
+
+      <button id="btn-gerar-ceia" type="button" class="btn-primary" onclick="gerarCardapioCeiaIA()">✨ Gerar Cardápio & Lista</button>
+
+      <div id="ceia-resultado-box" class="hidden" style="margin-top:14px;">
+        <div id="ceia-cardapio-texto" class="ai-result-card"></div>
+        <button type="button" class="btn-primary" style="background:var(--red);" onclick="importarItensCeiaParaCarrinho()">🛒 Jogar Todos no Carrinho</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: DETETIVE DE SUBSTITUIÇÃO (BARATEAR) ==================== -->
+  <div id="modal-baratear" class="modal-backdrop hidden" onclick="if(event.target===this) fecharModais()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="modal-title">💡 Detetive de Substituição</span>
+        <button type="button" class="btn-close" onclick="fecharModais()">✕</button>
+      </div>
+      <div id="baratear-item-atual" style="background:var(--amber-bg); border:1px solid var(--amber-border); border-radius:12px; padding:10px 12px; font-size:13px; font-weight:700; margin-bottom:12px;"></div>
+      <div id="baratear-lista-opcoes"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: RAIO-X DE EMBALAGEM (R$/KG OU R$/L) ==================== -->
+  <div id="modal-raiox" class="modal-backdrop hidden" onclick="if(event.target===this) fecharModais()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="modal-title">⚖️ Raio-X de Embalagem (R$/kg ou L)</span>
+        <button type="button" class="btn-close" onclick="fecharModais()">✕</button>
+      </div>
+      <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">
+        Compare dois tamanhos na prateleira e descubra qual sai mais barato por quilo ou litro:
+      </p>
+
+      <div class="ai-result-card" style="margin-bottom:10px;">
+        <span class="field-label" style="color:var(--green-dark);">Opção A</span>
+        <div class="grid-2">
+          <input id="rx-preco-a" class="field-input mono" type="text" inputmode="decimal" placeholder="Preço (ex: 18,90)" oninput="calcularRaioX()" style="margin-bottom:0;" />
+          <input id="rx-peso-a" class="field-input mono" type="text" inputmode="decimal" placeholder="Peso g/ml (ex: 400)" oninput="calcularRaioX()" style="margin-bottom:0;" />
+        </div>
+      </div>
+
+      <div class="ai-result-card" style="margin-bottom:12px;">
+        <span class="field-label" style="color:var(--amber-dark);">Opção B</span>
+        <div class="grid-2">
+          <input id="rx-preco-b" class="field-input mono" type="text" inputmode="decimal" placeholder="Preço (ex: 22,50)" oninput="calcularRaioX()" style="margin-bottom:0;" />
+          <input id="rx-peso-b" class="field-input mono" type="text" inputmode="decimal" placeholder="Peso g/ml (ex: 500)" oninput="calcularRaioX()" style="margin-bottom:0;" />
+        </div>
+      </div>
+
+      <div id="rx-veredito" class="hidden" style="padding:12px; border-radius:12px; font-size:13px; font-weight:700;"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: MODO COZINHA PÓS-COMPRA (IA) ==================== -->
+  <div id="modal-cozinha" class="modal-backdrop hidden" onclick="if(event.target===this) fecharModais()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="modal-title">👨‍🍳 Modo Cozinha (Receitas da Compra)</span>
+        <button type="button" class="btn-close" onclick="fecharModais()">✕</button>
+      </div>
+      <div id="cozinha-subtitulo" style="font-size:12px; color:var(--text-muted); font-weight:600; margin-bottom:10px;"></div>
+      <div id="cozinha-conteudo"></div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL: NOMEAR NOVA LISTA ==================== -->
   <div id="modal-nova-lista" class="modal-backdrop hidden" onclick="if(event.target===this) fecharModais()">
     <form class="modal-card" onsubmit="confirmarNovaLista(event)">
@@ -1227,11 +1488,11 @@
       </div>
 
       <label class="field-label">Nome da Lista</label>
-      <input id="nova-lista-nome" class="field-input" type="text" placeholder="Ex: Compra do Mês, Churrasco, Feira..." />
+      <input id="nova-lista-nome" class="field-input" type="text" placeholder="Ex: Ceia de Natal, Compra do Mês, Churrasco..." />
 
       <div class="quick-pills">
-        <button type="button" class="pill-btn" onclick="document.getElementById('nova-lista-nome').value='Compra do Mês'">Compra do Mês</button>
-        <button type="button" class="pill-btn" onclick="document.getElementById('nova-lista-nome').value='Feira da Semana'">Feira Semana</button>
+        <button type="button" class="pill-btn" onclick="document.getElementById('nova-lista-nome').value='Ceia de Natal'">Ceia de Natal</button>
+        <button type="button" class="pill-btn" onclick="document.getElementById('nova-lista-nome').value='Compra do Mês'">Compra Mês</button>
         <button type="button" class="pill-btn" onclick="document.getElementById('nova-lista-nome').value='Churrasco'">Churrasco</button>
       </div>
 
@@ -1246,7 +1507,7 @@
     </form>
   </div>
 
-  <!-- ==================== MODAL: RENOMEAR LISTA (ATIVA OU HISTÓRICO) ==================== -->
+  <!-- ==================== MODAL: RENOMEAR LISTA ==================== -->
   <div id="modal-renomear" class="modal-backdrop hidden" onclick="if(event.target===this) fecharModais()">
     <form class="modal-card" onsubmit="salvarRenomear(event)">
       <div class="modal-head">
@@ -1278,6 +1539,10 @@
           <input id="novo-qtd" class="field-input mono" type="number" min="1" inputmode="numeric" value="1" />
         </div>
       </div>
+      <label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:12px; cursor:pointer;">
+        <input id="novo-salvar-atalho" type="checkbox" checked style="width:16px; height:16px; accent-color:var(--green);" />
+        <span>Salvar também nos atalhos de 1 toque</span>
+      </label>
       <button type="submit" class="btn-primary">+ Adicionar ao Carrinho</button>
     </form>
   </div>
@@ -1405,7 +1670,9 @@
       compraExpandidaId: null,
       renomeandoAlvo: { tipo: "ATIVA", id: null },
       filtroStatusHist: "TODOS",
-      ouvindo: false
+      ouvindo: false,
+      itensCeiaGerados: [],
+      ceiaOrcamentoUsado: 250
     };
 
     let recognition = null;
@@ -1434,6 +1701,23 @@
       el.classList.remove("hidden");
       clearTimeout(window._toastT);
       window._toastT = setTimeout(() => el.classList.add("hidden"), 2500);
+    }
+
+    async function chamarGeminiTexto(promptText) {
+      if (!state.geminiKey.trim()) return null;
+      const resp = await fetch(
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(state.geminiKey.trim()),
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: promptText }] }]
+          })
+        }
+      );
+      if (!resp.ok) throw new Error("Falha na API Gemini");
+      const data = await resp.json();
+      return data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
     }
 
     // ================= CRONÔMETRO =================
@@ -1519,8 +1803,8 @@
       if (novaAba === "CONFIG") {
         document.getElementById("input-gemini-key").value = state.geminiKey;
         document.getElementById("status-gemini-key").textContent = state.geminiKey.trim()
-          ? "Status: Gemini Flash Ativo"
-          : "Status: Leitura Local Offline Ativa";
+          ? "Status: Gemini Flash Ativo (4 Recursos de IA Liberados)"
+          : "Status: Modo Offline Inteligente Ativo (Cole sua chave acima para IA generativa completa)";
       }
     }
 
@@ -1611,10 +1895,8 @@
     }
 
     function renderizarInicio() {
-      // 1. Carteira atual
       document.getElementById("home-carteira-valor").textContent = formatarMoeda(state.limiteCarteira);
 
-      // 2. Lista em andamento
       const ativaBox = document.getElementById("home-lista-ativa");
       if (state.itens.length > 0 || state.timer.status !== "PARADO") {
         ativaBox.classList.remove("hidden");
@@ -1627,7 +1909,6 @@
         ativaBox.classList.add("hidden");
       }
 
-      // 3. Resumo do Histórico
       const totalHist = state.historico.reduce((acc, h) => acc + (h.totalGasto || 0), 0);
       document.getElementById("home-gasto-mes").textContent = formatarMoeda(totalHist);
       if (state.historico.length > 0) {
@@ -1640,7 +1921,6 @@
         document.getElementById("home-tempo-medio").textContent = "Nenhuma compra salva";
       }
 
-      // 4. Última Compra
       const ultBox = document.getElementById("home-ultima-compra-box");
       if (state.historico.length > 0) {
         const ult = state.historico[0];
@@ -1654,7 +1934,6 @@
         ultBox.classList.add("hidden");
       }
 
-      // 5. Top 6 Atalhos Rápidos na Home
       const homeGrid = document.getElementById("home-atalhos-grid");
       homeGrid.innerHTML = "";
       state.catalogo.slice(0, 6).forEach(item => {
@@ -1668,7 +1947,7 @@
           <span class="shortcut-name">${escapeHtml(item.nome)}</span>
           <div class="shortcut-bottom">
             <span class="shortcut-price mono">${formatarMoeda(item.preco)}</span>
-            <span class="shortcut-plus">+ Iniciar</span>
+            <span class="shortcut-plus">+1</span>
           </div>
         `;
         homeGrid.appendChild(btn);
@@ -1678,6 +1957,414 @@
     function repetirUltimaCompra() {
       if (state.historico.length === 0) return;
       repetirCompra(state.historico[0].id);
+    }
+
+    // ================= GERENCIADOR DE ATALHOS (1 TOQUE) =================
+    function abrirModalGerenciarAtalhos() {
+      document.getElementById("atalho-novo-nome").value = "";
+      document.getElementById("atalho-novo-preco").value = "";
+      renderizarListaGerenciarAtalhos();
+      document.getElementById("modal-atalhos").classList.remove("hidden");
+      setTimeout(() => document.getElementById("atalho-novo-nome").focus(), 100);
+    }
+
+    function salvarNovoAtalho(e) {
+      e.preventDefault();
+      const nome = document.getElementById("atalho-novo-nome").value.trim();
+      if (!nome) return;
+      const preco = parseNumeroBR(document.getElementById("atalho-novo-preco").value);
+
+      const idx = state.catalogo.findIndex(c => c.nome.toLowerCase() === nome.toLowerCase());
+      if (idx >= 0) {
+        state.catalogo[idx] = { nome, preco };
+      } else {
+        state.catalogo.unshift({ nome, preco });
+      }
+      salvarStorage("mf_catalogo", state.catalogo);
+      document.getElementById("atalho-novo-nome").value = "";
+      document.getElementById("atalho-novo-preco").value = "";
+      renderizarListaGerenciarAtalhos();
+      renderizarTudo();
+      mostrarToast("Atalho \"" + nome + "\" salvo!");
+    }
+
+    function excluirAtalho(index) {
+      state.catalogo.splice(index, 1);
+      salvarStorage("mf_catalogo", state.catalogo);
+      renderizarListaGerenciarAtalhos();
+      renderizarTudo();
+      mostrarToast("Atalho removido");
+    }
+
+    function renderizarListaGerenciarAtalhos() {
+      document.getElementById("atalhos-contagem").textContent = "Seus Atalhos Salvos (" + state.catalogo.length + ")";
+      const box = document.getElementById("lista-gerenciar-atalhos");
+      box.innerHTML = "";
+      if (state.catalogo.length === 0) {
+        box.innerHTML = `<p style="font-size:12px; color:var(--text-muted); text-align:center; padding:12px;">Nenhum atalho cadastrado.</p>`;
+        return;
+      }
+      state.catalogo.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "shortcut-manage-row";
+        row.innerHTML = `
+          <div style="min-width:0; flex:1;">
+            <strong>${escapeHtml(item.nome)}</strong>
+            <span class="mono" style="color:var(--green); font-weight:700; margin-left:6px;">${formatarMoeda(item.preco)}</span>
+          </div>
+          <div style="display:flex; gap:6px; flex-shrink:0;">
+            <button type="button" class="btn-sm green" style="padding:4px 8px; font-size:11px;" onclick="adicionarItem('${escapeAttr(item.nome)}', 1, ${Number(item.preco)||0}, 'atalho', false); fecharModais(); mudarAba('COMPRAS');">+ Carrinho</button>
+            <button type="button" class="btn-sm red" style="padding:4px 7px; font-size:11px;" onclick="excluirAtalho(${idx})">🗑️</button>
+          </div>
+        `;
+        box.appendChild(row);
+      });
+    }
+
+    // ================= FUNÇÃO IA 1: CHEF ECONÔMICO DE CEIA =================
+    function abrirModalCeiaIA() {
+      document.getElementById("ceia-orcamento").value = String(state.limiteCarteira || 250);
+      document.getElementById("ceia-resultado-box").classList.add("hidden");
+      document.getElementById("modal-ceia-ia").classList.remove("hidden");
+    }
+
+    async function gerarCardapioCeiaIA() {
+      const pessoas = Math.max(1, parseInt(document.getElementById("ceia-pessoas").value, 10) || 6);
+      const orcamento = Math.max(30, parseNumeroBR(document.getElementById("ceia-orcamento").value) || 250);
+      const prefs = document.getElementById("ceia-prefs").value.trim();
+
+      const btn = document.getElementById("btn-gerar-ceia");
+      btn.disabled = true;
+      btn.textContent = "⏳ Calculando cardápio e preços...";
+
+      try {
+        let resultado = null;
+        if (state.geminiKey.trim()) {
+          const prompt = `Você é um Chef Econômico brasileiro especialista em compras de Natal e Ano Novo.
+Monte um cardápio completo e econômico para ${pessoas} pessoas com orçamento total máximo de R$ ${orcamento.toFixed(2)}.
+Preferências/restrições do cliente: "${prefs || "Nenhuma restrição"}".
+A soma (qtd * preco) de todos os itens NÃO pode ultrapassar R$ ${orcamento.toFixed(2)}.
+Responda APENAS JSON válido no formato:
+{
+  "titulo": "Ceia Econômica de Natal",
+  "pratos": ["Entrada: ...", "Prato Principal: ...", "Acompanhamento: ...", "Sobremesa: ..."],
+  "itens": [
+    {"nome": "Frango Inteiro Temperado (3kg)", "qtd": 1, "preco": 44.90}
+  ]
+}`;
+          const raw = await chamarGeminiTexto(prompt);
+          const match = raw && raw.match(/\{[\s\S]*\}/);
+          if (match) resultado = JSON.parse(match[0]);
+        }
+
+        if (!resultado || !Array.isArray(resultado.itens)) {
+          resultado = gerarCeiaFallback(pessoas, orcamento, prefs);
+        }
+
+        state.itensCeiaGerados = resultado.itens;
+        state.ceiaOrcamentoUsado = orcamento;
+
+        const somaItens = resultado.itens.reduce((acc, i) => acc + (Number(i.preco) || 0) * (Number(i.qtd) || 1), 0);
+        const pratosHtml = (resultado.pratos || []).map(p => `<li style="margin-bottom:3px;">${escapeHtml(p)}</li>`).join("");
+        const itensResumoHtml = resultado.itens.map(i =>
+          `<div style="display:flex; justify-content:space-between; font-size:12px; padding:3px 0; border-bottom:1px dashed var(--border);">
+            <span>${i.qtd}x ${escapeHtml(i.nome)}</span>
+            <strong class="mono">${formatarMoeda(i.preco * i.qtd)}</strong>
+          </div>`
+        ).join("");
+
+        document.getElementById("ceia-cardapio-texto").innerHTML = `
+          <div style="font-weight:800; color:var(--green-dark); margin-bottom:6px;">✨ ${escapeHtml(resultado.titulo || "Cardápio Sugerido")} (${pessoas} pessoas)</div>
+          <ul style="padding-left:18px; font-size:12px; margin-bottom:10px;">${pratosHtml}</ul>
+          <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:4px;">Lista de Compras Estimada:</div>
+          ${itensResumoHtml}
+          <div style="display:flex; justify-content:space-between; margin-top:8px; font-weight:800; color:var(--green-dark);">
+            <span>Total Estimado:</span>
+            <span class="mono">${formatarMoeda(somaItens)} / ${formatarMoeda(orcamento)}</span>
+          </div>
+        `;
+        document.getElementById("ceia-resultado-box").classList.remove("hidden");
+      } catch (err) {
+        mostrarToast("Erro ao gerar cardápio. Tente novamente.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✨ Gerar Cardápio & Lista";
+      }
+    }
+
+    function gerarCeiaFallback(pessoas, orcamento, prefs) {
+      const fator = Math.max(1, Math.ceil(pessoas / 5));
+      const semPassas = prefs.toLowerCase().includes("passa");
+      const base = [
+        { nome: "Ave Natalina / Frango Temperado", qtd: fator, preco: 42.90 },
+        { nome: "Arroz Branco Tipo 1 (5kg)", qtd: 1, preco: 25.90 },
+        { nome: "Batata Palha Extra Fina", qtd: fator, preco: 9.90 },
+        { nome: "Maionese Tradicional 500g", qtd: 1, preco: 8.50 },
+        { nome: "Peito de Frango Desfiado (Salpicão)", qtd: 1, preco: 19.90 },
+        { nome: "Farofa Pronta Temperada", qtd: fator, preco: 7.90 },
+        { nome: "Panetone Gotas de Chocolate 400g", qtd: fator, preco: 16.90 },
+        { nome: "Creme de Leite + Leite Condensado (Pavê)", qtd: fator, preco: 11.80 },
+        { nome: "Refrigerante 2L / Suco Integral", qtd: fator + 1, preco: 8.50 }
+      ];
+      if (!semPassas) {
+        base.splice(4, 0, { nome: "Uva-Passa Preta 200g", qtd: 1, preco: 6.90 });
+      }
+      // Ajusta quantidades para caber no orçamento
+      let total = base.reduce((a, b) => a + b.preco * b.qtd, 0);
+      while (total > orcamento && base.length > 4) {
+        base.pop();
+        total = base.reduce((a, b) => a + b.preco * b.qtd, 0);
+      }
+      return {
+        titulo: "Ceia Econômica Completa",
+        pratos: [
+          "Prato Principal: Ave Natalina Assada com Farofa Crocante",
+          "Acompanhamentos: Arroz Festivo" + (semPassas ? " (sem passas)" : " com passas") + " e Salpicão Cremoso",
+          "Sobremesa: Pavê Gelado + Panetone de Chocolate"
+        ],
+        itens: base
+      };
+    }
+
+    function importarItensCeiaParaCarrinho() {
+      if (!state.itensCeiaGerados.length) return;
+      state.limiteCarteira = state.ceiaOrcamentoUsado;
+      localStorage.setItem("mf_carteira", String(state.limiteCarteira));
+      if (state.itens.length === 0) {
+        state.nomeListaAtiva = "Ceia de Natal IA";
+        localStorage.setItem("mf_nome_lista_ativa", state.nomeListaAtiva);
+      }
+      state.itensCeiaGerados.forEach(it => {
+        adicionarItem(it.nome, it.qtd || 1, Number(it.preco) || 0, "ia", false);
+      });
+      fecharModais();
+      mudarAba("COMPRAS");
+      mostrarToast("Cardápio adicionado ao carrinho!");
+    }
+
+    // ================= FUNÇÃO IA 2: DETETIVE DE SUBSTITUIÇÃO =================
+    async function abrirModalBaratear(itemId) {
+      const item = state.itens.find(i => i.id === itemId);
+      if (!item) return;
+
+      document.getElementById("baratear-item-atual").innerHTML =
+        `Item atual: <strong>${escapeHtml(item.nome)}</strong> (${item.qtd}x ${formatarMoeda(item.preco)})`;
+      const listaEl = document.getElementById("baratear-lista-opcoes");
+      listaEl.innerHTML = `<div class="ocr-banner">✨ Buscando substituições mais baratas...</div>`;
+      document.getElementById("modal-baratear").classList.remove("hidden");
+
+      try {
+        let sugestoes = null;
+        if (state.geminiKey.trim()) {
+          const prompt = `Você é um especialista em economia no supermercado no Brasil.
+O cliente colocou no carrinho: "${item.nome}" custando R$ ${(item.preco || 20).toFixed(2)}.
+Sugira 3 substituições práticas e mais baratas que cumprem a mesma função na cozinha ou ceia.
+Responda APENAS JSON válido:
+{
+  "opcoes": [
+    {"nome": "Nome do substituto", "precoEstimado": 12.90, "motivo": "Explicação curta de 1 linha"}
+  ]
+}`;
+          const raw = await chamarGeminiTexto(prompt);
+          const match = raw && raw.match(/\{[\s\S]*\}/);
+          if (match) {
+            const parsed = JSON.parse(match[0]);
+            sugestoes = parsed.opcoes;
+          }
+        }
+
+        if (!Array.isArray(sugestoes) || sugestoes.length === 0) {
+          sugestoes = gerarSubstituicoesFallback(item);
+        }
+
+        listaEl.innerHTML = "";
+        sugestoes.forEach(op => {
+          const novoPreco = Number(op.precoEstimado) || Math.max(1, item.preco * 0.7);
+          const economia = Math.max(0, (item.preco - novoPreco) * item.qtd);
+          const card = document.createElement("div");
+          card.className = "ai-result-card";
+          card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div>
+                <div style="font-weight:800; color:var(--text-main);">${escapeHtml(op.nome)}</div>
+                <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${escapeHtml(op.motivo || "Alternativa econômica")}</div>
+              </div>
+              <div style="text-align:right; flex-shrink:0;">
+                <div class="mono" style="font-weight:800; color:var(--green);">${formatarMoeda(novoPreco)}</div>
+                ${economia > 0 ? `<div style="font-size:10px; font-weight:800; color:var(--green-dark);">Poupa ${formatarMoeda(economia)}</div>` : ""}
+              </div>
+            </div>
+            <button type="button" class="btn-sm green" style="width:100%; justify-content:center; margin-top:8px;" onclick="aplicarSubstituicao('${item.id}', '${escapeAttr(op.nome)}', ${novoPreco})">
+              ✓ Trocar no Carrinho
+            </button>
+          `;
+          listaEl.appendChild(card);
+        });
+      } catch (err) {
+        listaEl.innerHTML = `<p style="font-size:12px; color:var(--red);">Não foi possível buscar substituições agora.</p>`;
+      }
+    }
+
+    function gerarSubstituicoesFallback(item) {
+      const n = item.nome.toLowerCase();
+      const p = item.preco > 0 ? item.preco : 25;
+      if (n.includes("bacalhau")) {
+        return [
+          { nome: "Lombo de Cação / Merluza (kg)", precoEstimado: +(p * 0.45).toFixed(2), motivo: "Assado com azeite, batatas e azeitonas fica idêntico na ceia." },
+          { nome: "Sardinha / Atum em Postas + Batatas", precoEstimado: +(p * 0.35).toFixed(2), motivo: "Excelente para tortas e escondidinhos natalinos." }
+        ];
+      }
+      if (n.includes("azeite")) {
+        return [
+          { nome: "Óleo Composto (Soja + Oliva 500ml)", precoEstimado: +(p * 0.48).toFixed(2), motivo: "Mantém o sabor de oliva para refogar e assar gastando metade." },
+          { nome: "Azeite Embalagem Refil / Vidro 250ml", precoEstimado: +(p * 0.58).toFixed(2), motivo: "Compra apenas o necessário para finalizar os pratos." }
+        ];
+      }
+      if (n.includes("panetone") || n.includes("chocotone")) {
+        return [
+          { nome: "Panetone Marca Própria do Mercado", precoEstimado: +(p * 0.55).toFixed(2), motivo: "Mesma fábrica das grandes marcas com até 45% de desconto." },
+          { nome: "Bolo Inglês + Calda de Chocolate", precoEstimado: +(p * 0.50).toFixed(2), motivo: "Rende mais fatias por real gasto." }
+        ];
+      }
+      if (n.includes("peru") || n.includes("chester") || n.includes("tender")) {
+        return [
+          { nome: "Pernil Suíno Temperado (kg)", precoEstimado: +(p * 0.58).toFixed(2), motivo: "Corte nobre natalino com preço por quilo muito menor." },
+          { nome: "Frango Inteiro Assado na Manteiga e Ervas", precoEstimado: +(p * 0.45).toFixed(2), motivo: "Fica suculento e custa menos da metade." }
+        ];
+      }
+      return [
+        { nome: item.nome + " (Marca Própria / Atacado)", precoEstimado: +(p * 0.72).toFixed(2), motivo: "Mesma qualidade nutricional sem pagar pela embalagem de marca líder." },
+        { nome: item.nome + " (Embalagem Econômica / Refil)", precoEstimado: +(p * 0.80).toFixed(2), motivo: "Menor custo por quilo/litro na prateleira." }
+      ];
+    }
+
+    function aplicarSubstituicao(itemId, novoNome, novoPreco) {
+      const item = state.itens.find(i => i.id === itemId);
+      if (!item) return;
+      item.nome = novoNome;
+      item.preco = Number(novoPreco) || item.preco;
+      item.origem = "ia";
+      salvarStorage("mf_itens", state.itens);
+      fecharModais();
+      renderizarTudo();
+      mostrarToast("Trocado por " + novoNome + "!");
+    }
+
+    // ================= FUNÇÃO IA 3: RAIO-X DE EMBALAGEM =================
+    function abrirModalRaioX() {
+      document.getElementById("rx-preco-a").value = "";
+      document.getElementById("rx-peso-a").value = "";
+      document.getElementById("rx-preco-b").value = "";
+      document.getElementById("rx-peso-b").value = "";
+      document.getElementById("rx-veredito").classList.add("hidden");
+      document.getElementById("modal-raiox").classList.remove("hidden");
+      setTimeout(() => document.getElementById("rx-preco-a").focus(), 100);
+    }
+
+    function calcularRaioX() {
+      const pa = parseNumeroBR(document.getElementById("rx-preco-a").value);
+      const wa = parseNumeroBR(document.getElementById("rx-peso-a").value);
+      const pb = parseNumeroBR(document.getElementById("rx-preco-b").value);
+      const wb = parseNumeroBR(document.getElementById("rx-peso-b").value);
+      const box = document.getElementById("rx-veredito");
+
+      if (pa <= 0 || wa <= 0 || pb <= 0 || wb <= 0) {
+        box.classList.add("hidden");
+        return;
+      }
+
+      const unitA = (pa / wa) * 1000; // preço por kg ou L
+      const unitB = (pb / wb) * 1000;
+      box.classList.remove("hidden");
+
+      if (Math.abs(unitA - unitB) < 0.01) {
+        box.style.background = "var(--bg-soft)";
+        box.style.color = "var(--text-main)";
+        box.innerHTML = `Empate técnico! Ambas custam <span class="mono">${formatarMoeda(unitA)}/kg ou L</span>.`;
+        return;
+      }
+
+      const ganhaA = unitA < unitB;
+      const diffPct = Math.round((Math.abs(unitA - unitB) / Math.max(unitA, unitB)) * 100);
+      box.style.background = "var(--green-bg)";
+      box.style.border = "1px solid var(--green-border)";
+      box.style.color = "var(--green-dark)";
+      box.innerHTML = `
+        🏆 <strong>Opção ${ganhaA ? "A" : "B"} compensa ${diffPct}% mais!</strong><br/>
+        <span style="font-size:12px; font-weight:600; color:var(--text-main);">
+          • Opção A: <strong class="mono">${formatarMoeda(unitA)}</strong> por kg/L<br/>
+          • Opção B: <strong class="mono">${formatarMoeda(unitB)}</strong> por kg/L
+        </span>
+      `;
+    }
+
+    // ================= FUNÇÃO IA 4: MODO COZINHA PÓS-COMPRA =================
+    async function abrirModoCozinha(compraId) {
+      const reg = state.historico.find(h => h.id === compraId);
+      if (!reg || !reg.itens || reg.itens.length === 0) return;
+
+      const listaNomes = reg.itens.map(i => `${i.qtd}x ${i.nome}`).join(", ");
+      document.getElementById("cozinha-subtitulo").textContent = "Baseado nos " + reg.itens.length + " itens de: " + (reg.nome || "Compra");
+      const box = document.getElementById("cozinha-conteudo");
+      box.innerHTML = `<div class="ocr-banner">👨‍🍳 Criando receitas e dicas de reaproveitamento com seus ingredientes...</div>`;
+      document.getElementById("modal-cozinha").classList.remove("hidden");
+
+      try {
+        let receitas = null;
+        if (state.geminiKey.trim()) {
+          const prompt = `Você é um Chef brasileiro prático. O cliente comprou exatamente estes itens no supermercado: ${listaNomes}.
+Crie 2 receitas práticas usando APENAS esses ingredientes (mais temperos básicos de casa como sal, alho e óleo) + 1 dica de reaproveitamento para o dia seguinte.
+Responda APENAS JSON válido:
+{
+  "receitas": [
+    {"titulo": "Nome do Prato", "tempo": "35 min", "passos": "Passo a passo direto em 3 frases."}
+  ],
+  "reaproveitamento": "Dica prática para aproveitar as sobras no dia seguinte."
+}`;
+          const raw = await chamarGeminiTexto(prompt);
+          const match = raw && raw.match(/\{[\s\S]*\}/);
+          if (match) receitas = JSON.parse(match[0]);
+        }
+
+        if (!receitas || !Array.isArray(receitas.receitas)) {
+          const principais = reg.itens.slice(0, 4).map(i => i.nome).join(", ");
+          receitas = {
+            receitas: [
+              {
+                titulo: "Prato Principal Rápido com " + (reg.itens[0]?.nome || "seus itens"),
+                tempo: "35 min",
+                passos: "Tempere " + principais + " com alho, sal e azeite. Leve ao fogo médio ou forno pré-aquecido a 200°C até dourar por completo. Sirva acompanhado dos demais itens frescos da sua compra."
+              },
+              {
+                titulo: "Bowl / Assado Completo da Compra",
+                tempo: "25 min",
+                passos: "Pique os ingredientes em cubos uniformes, misture em um refratário untado e finalize assando por 20 minutos para concentrar o sabor."
+              }
+            ],
+            reaproveitamento: "Desfie ou pique o que sobrar no dia seguinte, misture com arroz cozido e ovos batidos para fazer um arroz de forno cremoso em 15 minutos."
+          };
+        }
+
+        const cardsHtml = receitas.receitas.map(r => `
+          <div class="ai-result-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <strong style="color:var(--green-dark);">${escapeHtml(r.titulo)}</strong>
+              <span class="mono" style="font-size:11px; font-weight:800; color:var(--text-muted);">⏱ ${escapeHtml(r.tempo || "30 min")}</span>
+            </div>
+            <p style="font-size:12px; color:var(--text-main); line-height:1.45;">${escapeHtml(r.passos)}</p>
+          </div>
+        `).join("");
+
+        box.innerHTML = `
+          ${cardsHtml}
+          <div class="ai-result-card" style="background:var(--amber-bg); border-color:var(--amber-border);">
+            <div style="font-size:11px; font-weight:800; color:var(--amber-dark); text-transform:uppercase; margin-bottom:3px;">♻️ Reaproveitamento Pós-Festa</div>
+            <p style="font-size:12px; color:var(--text-main);">${escapeHtml(receitas.reaproveitamento || "")}</p>
+          </div>
+        `;
+      } catch (err) {
+        box.innerHTML = `<p style="font-size:12px; color:var(--red);">Erro ao gerar receitas. Tente novamente.</p>`;
+      }
     }
 
     // ================= CARRINHO E CATÁLOGO =================
@@ -1707,7 +2394,7 @@
       renderizarTudo();
 
       if (novo.preco > 0) {
-        aprenderCatalogo(novo.nome, novo.preco);
+        if (origem !== "ia") aprenderCatalogo(novo.nome, novo.preco);
         mostrarToast("+ " + novo.qtd + "x " + novo.nome);
       } else if (abrirAjusteSeZero) {
         abrirModalEditar(novo.id);
@@ -1753,23 +2440,24 @@
         const div = document.createElement("div");
         div.className = "cart-item";
 
-        const badgeClass = item.origem === "voz" ? "badge-voz" : (item.origem === "foto" ? "badge-foto" : "badge-manual");
-        const badgeTxt = item.origem === "voz" ? "VOZ" : (item.origem === "foto" ? "FOTO" : (item.origem === "digitado" ? "DIGITADO" : ""));
+        const badgeClass = item.origem === "voz" ? "badge-voz" : (item.origem === "foto" ? "badge-foto" : (item.origem === "ia" ? "badge-ia" : "badge-manual"));
+        const badgeTxt = item.origem === "voz" ? "VOZ" : (item.origem === "foto" ? "FOTO" : (item.origem === "ia" ? "IA" : (item.origem === "digitado" ? "DIGITADO" : "")));
         const precoHtml = item.preco > 0
           ? `<span class="price-unit mono">${formatarMoeda(item.preco)} un</span>`
           : `<span class="price-zero">Tocar p/ pôr preço</span>`;
 
         div.innerHTML = `
-          <div class="cart-item-info" onclick="abrirModalEditar('${item.id}')">
-            <div class="cart-item-top">
+          <div class="cart-item-info">
+            <div class="cart-item-top" onclick="abrirModalEditar('${item.id}')">
               <span class="cart-item-name">${escapeHtml(item.nome)}</span>
               ${badgeTxt ? `<span class="badge-origin ${badgeClass}">${badgeTxt}</span>` : ""}
             </div>
-            <div class="cart-item-meta">
+            <div class="cart-item-meta" onclick="abrirModalEditar('${item.id}')">
               ${precoHtml}
               <span style="color:#cbd5e1;">•</span>
               <span class="price-sub mono">Sub: ${formatarMoeda(item.preco * item.qtd)}</span>
             </div>
+            <button type="button" class="btn-baratear" onclick="abrirModalBaratear('${item.id}')">💡 Baratear</button>
           </div>
           <div class="qty-controls">
             <button class="btn-qty minus" onclick="alterarQtd('${item.id}', -1)">−</button>
@@ -1788,7 +2476,7 @@
 
       state.catalogo
         .filter(c => c.nome.toLowerCase().includes(filtro))
-        .slice(0, 14)
+        .slice(0, 16)
         .forEach(item => {
           const btn = document.createElement("button");
           btn.className = "shortcut-btn";
@@ -1994,6 +2682,7 @@
       document.getElementById("novo-nome").value = "";
       document.getElementById("novo-preco").value = "";
       document.getElementById("novo-qtd").value = "1";
+      document.getElementById("novo-salvar-atalho").checked = true;
       document.getElementById("modal-novo").classList.remove("hidden");
       setTimeout(() => document.getElementById("novo-nome").focus(), 100);
     }
@@ -2004,7 +2693,20 @@
       if (!nome) return;
       const preco = parseNumeroBR(document.getElementById("novo-preco").value);
       const qtd = parseInt(document.getElementById("novo-qtd").value, 10) || 1;
+      const salvarAtalho = document.getElementById("novo-salvar-atalho").checked;
+
       adicionarItem(nome, qtd, preco, "digitado", false);
+      if (salvarAtalho) {
+        const idx = state.catalogo.findIndex(c => c.nome.toLowerCase() === nome.toLowerCase());
+        if (idx >= 0) {
+          if (preco > 0) state.catalogo[idx].preco = preco;
+        } else {
+          state.catalogo.unshift({ nome, preco });
+        }
+        salvarStorage("mf_catalogo", state.catalogo);
+        renderizarCatalogo();
+        renderizarInicio();
+      }
       fecharModais();
     }
 
@@ -2176,9 +2878,12 @@
 
           itensHtml = `
             <div class="history-body">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
                 <span class="section-title">Itens da Lista</span>
-                <button class="btn-sm green" onclick="repetirCompra('${h.id}')">📋 Jogar no Carrinho</button>
+                <div style="display:flex; gap:6px;">
+                  <button class="btn-sm amber" onclick="abrirModoCozinha('${h.id}')">👨‍🍳 Receitas IA</button>
+                  <button class="btn-sm green" onclick="repetirCompra('${h.id}')">📋 Jogar no Carrinho</button>
+                </div>
               </div>
               ${rows}
             </div>
@@ -2271,8 +2976,8 @@
       state.geminiKey = val;
       localStorage.setItem("mf_gemini_key", val);
       document.getElementById("status-gemini-key").textContent = val.trim()
-        ? "Status: Gemini Flash Ativo"
-        : "Status: Leitura Local Offline Ativa";
+        ? "Status: Gemini Flash Ativo (4 Recursos de IA Liberados)"
+        : "Status: Modo Offline Inteligente Ativo (Cole sua chave acima para IA generativa completa)";
     }
 
     function escapeHtml(str) {
@@ -2281,6 +2986,10 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
     }
 
     // Inicializa
