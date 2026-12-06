@@ -2,451 +2,327 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#059669" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="MarketFlash" />
-  <title>MarketFlash — Compras Rápidas, Código de Barras & Ceia IA</title>
+  <title>MercadoFlash IA — Compras &amp; Orçamento</title>
   <style>
     :root {
-      --bg-page: #f1f5f9;
-      --bg-white: #ffffff;
+      --bg: #ffffff;
       --bg-soft: #f8fafc;
       --border: #e2e8f0;
-      --border-strong: #cbd5e1;
       --text-main: #0f172a;
       --text-muted: #64748b;
       --green: #059669;
       --green-dark: #047857;
       --green-bg: #ecfdf5;
-      --green-border: #6ee7b7;
-      --red: #dc2626;
-      --red-dark: #b91c1c;
-      --red-bg: #fef2f2;
-      --red-border: #fca5a5;
-      --amber: #d97706;
+      --green-border: #a7f3d0;
+      --red: #e11d48;
+      --red-dark: #be123c;
+      --red-bg: #fff1f2;
+      --red-border: #fecdd3;
+      --amber: #f59e0b;
       --amber-dark: #b45309;
       --amber-bg: #fffbeb;
-      --amber-border: #fcd34d;
+      --amber-border: #fde68a;
       --blue: #2563eb;
       --blue-dark: #1d4ed8;
       --blue-bg: #eff6ff;
-      --blue-border: #93c5fd;
+      --blue-border: #bfdbfe;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
-    html, body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-page);
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f1f5f9;
       color: var(--text-main);
-      font-size: 16px;
-      line-height: 1.4;
-      overscroll-behavior-y: contain;
+      line-height: 1.35;
     }
 
-    .app-container {
+    .mono { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    .app-shell {
       max-width: 480px;
       margin: 0 auto;
       min-height: 100vh;
-      min-height: 100dvh;
-      background: var(--bg-white);
+      background: var(--bg);
       display: flex;
       flex-direction: column;
-      box-shadow: 0 0 24px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 0 25px rgba(15, 23, 42, 0.06);
       position: relative;
     }
 
-    .mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .hidden { display: none !important; }
-
-    /* ================= HEADER FIXO ================= */
+    /* TOPO FIXO */
     .header {
       position: sticky;
       top: 0;
       z-index: 30;
       background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: max(12px, env(safe-area-inset-top)) 14px 12px;
     }
 
-    .header-top {
+    .nav-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding: 8px 12px;
+      border-bottom: 1px solid #f1f5f9;
       gap: 6px;
-    }
-
-    .header-subbar {
-      margin-top: 10px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.3px;
       cursor: pointer;
     }
 
     .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
       background: var(--green);
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      font-size: 12px;
     }
 
-    .brand-title {
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text-main);
-    }
+    .nav-tabs { display: flex; gap: 3px; }
 
-    .brand-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .nav-tabs {
-      display: flex;
-      background: var(--bg-page);
-      padding: 3px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      gap: 2px;
-    }
-
-    .nav-btn {
+    .nav-tab {
       border: none;
       background: transparent;
       color: var(--text-muted);
       font-size: 11px;
       font-weight: 700;
-      padding: 6px 8px;
+      padding: 5px 7px;
       border-radius: 8px;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 3px;
     }
 
-    .nav-btn.active {
-      background: var(--green);
-      color: #fff;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
-    }
+    .nav-tab.active { background: var(--green-bg); color: var(--green-dark); }
 
-    /* ================= BARRA NOME DA LISTA + CRONÔMETRO ================= */
-    .list-name-bar {
-      background: var(--green-bg);
-      border: 1px solid var(--green-border);
-      border-radius: 12px;
-      padding: 6px 10px;
-      margin-bottom: 8px;
+    /* LINHA DO NOME DA LISTA ATIVA */
+    .list-name-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding: 6px 14px;
+      background: var(--bg-soft);
+      border-bottom: 1px solid #f1f5f9;
       gap: 8px;
-      cursor: pointer;
     }
 
-    .list-name-text {
+    .list-name-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .list-name-title {
       font-size: 13px;
       font-weight: 800;
-      color: var(--green-dark);
+      color: var(--text-main);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .timer-bar {
-      background: var(--bg-soft);
+    .btn-icon-edit {
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 8px 12px;
+      background: #fff;
+      color: var(--text-muted);
+      border-radius: 7px;
+      padding: 3px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* CRONÔMETRO */
+    .timer-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
+      padding: 7px 14px;
+      background: #fff;
+      border-bottom: 1px solid #f1f5f9;
     }
 
-    .timer-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .timer-left { display: flex; align-items: center; gap: 8px; }
 
     .timer-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--text-muted);
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #e2e8f0;
-      color: #475569;
+      font-size: 13px;
     }
 
     .timer-badge.running { background: var(--green-bg); color: var(--green); }
-    .timer-badge.paused { background: var(--red-bg); color: var(--red); }
+    .timer-badge.paused { background: var(--amber-bg); color: var(--amber-dark); }
 
     .timer-label {
-      display: block;
       font-size: 10px;
-      font-weight: 800;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
       color: var(--text-muted);
+      display: block;
     }
 
-    .timer-value {
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
+    .timer-clock { font-size: 16px; font-weight: 800; color: var(--text-main); }
 
     .btn-timer {
       border: none;
-      border-radius: 10px;
-      padding: 8px 13px;
-      font-size: 12px;
-      font-weight: 800;
-      color: #fff;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 700;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 5px;
     }
 
-    .btn-timer.start { background: var(--green); }
-    .btn-timer.pause { background: var(--red); }
+    .btn-timer.start { background: var(--green); color: #fff; }
+    .btn-timer.pause { background: var(--amber-bg); color: var(--amber-dark); border: 1px solid var(--amber-border); }
 
-    /* ================= PLACAR DUPLO (SOMA VS CARTEIRA) ================= */
+    /* CARTEIRA E SOMA */
     .finance-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
+      padding: 8px 14px 10px;
     }
 
-    .finance-card {
-      border-radius: 14px;
-      padding: 10px 12px;
-      border: 1.5px solid var(--border);
-      background: var(--bg-white);
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+    .fin-card {
+      border-radius: 12px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
     }
 
-    .finance-card.wallet {
+    .fin-card.wallet {
       background: var(--green-bg);
       border-color: var(--green-border);
       cursor: pointer;
     }
 
-    .finance-card.wallet.exceeded {
+    .fin-card.wallet.exceeded {
       background: var(--red-bg);
       border-color: var(--red-border);
     }
 
-    .card-kicker {
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
+    .fin-top {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      width: 100%;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
     }
 
-    .wallet .card-kicker { color: var(--green-dark); }
-    .wallet.exceeded .card-kicker { color: var(--red-dark); }
+    .fin-card.wallet .fin-top { color: var(--green-dark); }
+    .fin-card.wallet.exceeded .fin-top { color: var(--red-dark); }
 
-    .card-amount {
+    .fin-value {
       font-size: 18px;
       font-weight: 800;
-      margin-top: 3px;
+      margin-top: 2px;
       color: var(--text-main);
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      width: 100%;
     }
 
-    .wallet .card-amount { color: var(--green); }
-    .wallet.exceeded .card-amount { color: var(--red); }
+    .fin-card.wallet .fin-value { color: var(--green); }
+    .fin-card.wallet.exceeded .fin-value { color: var(--red); }
 
-    .card-tag {
-      font-size: 9px;
-      font-weight: 800;
-      text-transform: uppercase;
+    .fin-sub {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 1px;
     }
 
-    /* ================= CONTEÚDO PRINCIPAL ================= */
+    /* CONTEÚDO PRINCIPAL */
     .main {
       flex: 1;
-      padding: 14px 14px 120px;
+      padding: 12px 14px 100px;
     }
 
-    .main-home {
-      flex: 1;
-      padding: 16px 14px 36px;
-    }
+    .main.no-dock { padding-bottom: 28px; }
 
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .section-title {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-    }
-
-    .btn-sm {
-      border: 1px solid var(--border-strong);
-      background: var(--bg-soft);
-      color: var(--text-main);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 10px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .btn-sm.green {
-      background: var(--green);
-      border-color: var(--green);
-      color: #fff;
-    }
-
-    .btn-sm.red {
-      background: var(--red-bg);
-      border-color: var(--red-border);
-      color: var(--red);
-    }
-
-    .btn-sm.amber {
-      background: var(--amber-bg);
-      border-color: var(--amber-border);
-      color: var(--amber-dark);
-    }
-
-    .btn-sm.blue {
-      background: var(--blue-bg);
-      border-color: var(--blue-border);
-      color: var(--blue-dark);
-    }
-
-    /* ================= HOME / PÁGINA INICIAL ================= */
+    /* HERO INÍCIO */
     .hero-card {
       background: linear-gradient(135deg, #059669 0%, #047857 100%);
       color: #fff;
-      border-radius: 20px;
-      padding: 18px;
-      margin-bottom: 12px;
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
       box-shadow: 0 8px 20px rgba(5, 150, 105, 0.22);
     }
 
-    .hero-kicker {
-      font-size: 11px;
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      font-size: 10px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      opacity: 0.85;
+      padding: 3px 8px;
+      border-radius: 99px;
+      margin-bottom: 8px;
     }
 
-    .hero-title {
-      font-size: 20px;
-      font-weight: 800;
-      margin: 4px 0 6px;
-      letter-spacing: -0.02em;
-    }
+    .hero-title { font-size: 20px; font-weight: 800; margin-bottom: 4px; letter-spacing: -0.3px; }
+    .hero-sub { font-size: 12px; opacity: 0.92; margin-bottom: 14px; }
 
-    .hero-desc {
-      font-size: 12px;
-      opacity: 0.92;
-      margin-bottom: 14px;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .btn-hero-main {
-      flex: 1;
+    .btn-hero {
+      width: 100%;
       border: none;
-      border-radius: 12px;
       background: #fff;
       color: var(--green-dark);
       font-size: 14px;
       font-weight: 800;
-      padding: 12px 14px;
+      padding: 13px;
+      border-radius: 12px;
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
     }
 
     .btn-hero-sec {
-      border: 1.5px solid rgba(255,255,255,0.45);
-      border-radius: 12px;
-      background: rgba(255,255,255,0.12);
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
       color: #fff;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
+      padding: 9px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    /* BANNER LISTA EM ANDAMENTO NA HOME */
+    .active-banner {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 14px;
       padding: 12px 14px;
-      cursor: pointer;
-    }
-
-    /* Banner Especial Ceia IA */
-    .ceia-promo-card {
-      background: linear-gradient(135deg, #fef2f2 0%, #fffbeb 100%);
-      border: 1.5px solid #fca5a5;
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-    }
-
-    .active-session-card {
-      background: var(--green-bg);
-      border: 1.5px solid var(--green-border);
-      border-radius: 16px;
-      padding: 14px;
       margin-bottom: 14px;
       display: flex;
       align-items: center;
@@ -454,172 +330,123 @@
       gap: 10px;
     }
 
-    .home-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .home-stat-card {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .home-stat-card.clickable {
-      cursor: pointer;
-      border-color: var(--green-border);
-      background: #fff;
-    }
-
-    .home-stat-val {
-      font-size: 20px;
-      font-weight: 800;
-      margin: 4px 0 2px;
-      color: var(--text-main);
-    }
-
-    .home-stat-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    /* ================= BARRA DE FERRAMENTAS IA ================= */
+    /* FAIXA DE RECURSOS INTELIGENTES (IA) */
     .ai-tools-strip {
       display: flex;
       gap: 6px;
       overflow-x: auto;
       padding-bottom: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       scrollbar-width: none;
     }
     .ai-tools-strip::-webkit-scrollbar { display: none; }
 
     .ai-pill-btn {
       flex-shrink: 0;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-soft);
-      color: var(--text-main);
+      border: 1px solid var(--green-border);
+      background: var(--green-bg);
+      color: var(--green-dark);
+      border-radius: 99px;
+      padding: 6px 11px;
       font-size: 11px;
       font-weight: 800;
-      padding: 7px 11px;
-      border-radius: 99px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-    }
-
-    .ai-pill-btn.festive {
-      background: var(--red-bg);
-      border-color: var(--red-border);
-      color: var(--red-dark);
+      gap: 4px;
     }
 
     .ai-pill-btn.amber {
-      background: var(--amber-bg);
       border-color: var(--amber-border);
+      background: var(--amber-bg);
       color: var(--amber-dark);
     }
 
-    .ai-pill-btn.blue {
-      background: var(--blue-bg);
-      border-color: var(--blue-border);
-      color: var(--blue-dark);
+    .ai-pill-btn.active-cat {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
     }
 
-    /* ================= BANNER VOZ / OCR ================= */
+    /* BANNERS VOZ / OCR */
     .voice-banner {
       background: var(--red-bg);
-      border: 2px solid var(--red);
+      border: 1px solid var(--red-border);
       border-radius: 14px;
       padding: 12px;
+      margin-bottom: 12px;
       text-align: center;
-      margin-bottom: 14px;
     }
 
-    .voice-banner-title {
+    .voice-status {
       font-size: 11px;
       font-weight: 800;
-      color: var(--red);
       text-transform: uppercase;
+      color: var(--red);
       margin-bottom: 4px;
     }
 
-    .voice-banner-text {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
+    .voice-transcript { font-size: 14px; font-weight: 700; color: var(--text-main); }
 
     .ocr-banner {
       background: var(--green-bg);
       border: 1px solid var(--green-border);
-      border-radius: 14px;
-      padding: 12px;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 700;
       color: var(--green-dark);
-      margin-bottom: 14px;
-    }
-
-    /* ================= LISTA DO CARRINHO ================= */
-    .empty-box {
-      background: var(--bg-soft);
-      border: 1.5px dashed var(--border-strong);
-      border-radius: 16px;
-      padding: 20px 16px;
-      text-align: center;
-      margin-bottom: 18px;
-    }
-
-    .empty-box h3 {
-      font-size: 14px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .empty-box p {
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
       font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 10px 0 8px;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
       color: var(--text-muted);
     }
 
-    .cart-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 20px;
+    .btn-finish {
+      border: none;
+      background: var(--green);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
     }
 
+    /* ITENS DO CARRINHO */
     .cart-item {
-      background: var(--bg-white);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      gap: 10px;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+      margin-bottom: 8px;
     }
 
-    .cart-item-info {
-      flex: 1;
-      min-width: 0;
-      cursor: pointer;
-    }
+    .cart-item-info { flex: 1; min-width: 0; }
 
     .cart-item-top {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      cursor: pointer;
     }
 
     .cart-item-name {
@@ -633,30 +460,30 @@
     .badge-origin {
       font-size: 9px;
       font-weight: 800;
+      text-transform: uppercase;
       padding: 2px 5px;
       border-radius: 5px;
-      text-transform: uppercase;
       flex-shrink: 0;
     }
 
-    .badge-voz { background: var(--green-bg); color: var(--green-dark); }
-    .badge-foto { background: var(--red-bg); color: var(--red); }
-    .badge-ia { background: var(--amber-bg); color: var(--amber-dark); }
+    .badge-voz { background: #ffe4e6; color: #be123c; }
+    .badge-foto { background: #d1fae5; color: #047857; }
+    .badge-ia { background: #fef3c7; color: #b45309; }
     .badge-ean { background: var(--blue-bg); color: var(--blue-dark); }
-    .badge-manual { background: #e2e8f0; color: #334155; }
+    .badge-manual { background: #f1f5f9; color: #475569; }
 
     .cart-item-meta {
-      font-size: 12px;
-      margin-top: 2px;
       display: flex;
       align-items: center;
       gap: 6px;
-      flex-wrap: wrap;
+      margin-top: 3px;
+      font-size: 12px;
+      cursor: pointer;
     }
 
     .price-unit { font-weight: 700; color: var(--green); }
-    .price-zero { font-weight: 700; color: var(--red); text-decoration: underline; }
-    .price-sub { font-weight: 700; color: #334155; }
+    .price-zero { font-weight: 700; color: var(--amber-dark); text-decoration: underline; }
+    .price-sub { font-weight: 700; color: var(--text-muted); }
 
     .btn-baratear {
       margin-top: 5px;
@@ -665,7 +492,7 @@
       color: var(--amber-dark);
       font-size: 10px;
       font-weight: 800;
-      padding: 2px 7px;
+      padding: 3px 7px;
       border-radius: 6px;
       cursor: pointer;
       display: inline-flex;
@@ -676,55 +503,53 @@
     .qty-controls {
       display: flex;
       align-items: center;
-      gap: 6px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
       flex-shrink: 0;
     }
 
     .btn-qty {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      font-size: 18px;
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      font-size: 17px;
       font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      border-radius: 8px;
       cursor: pointer;
     }
 
-    .btn-qty.minus {
-      background: var(--red-bg);
-      border: 1px solid var(--red-border);
-      color: var(--red);
-    }
-
-    .btn-qty.plus {
-      background: var(--green);
-      border: 1px solid var(--green);
-      color: #fff;
-    }
+    .btn-qty.minus { color: var(--red); }
+    .btn-qty.plus { color: var(--green); }
 
     .qty-num {
-      width: 22px;
+      width: 24px;
       text-align: center;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
     }
 
-    /* ================= ATALHOS 1 TOQUE ================= */
-    .input-search {
-      border: 1px solid var(--border-strong);
-      background: var(--bg-soft);
-      border-radius: 10px;
-      padding: 6px 10px;
+    .empty-box {
+      border: 1px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 20px 14px;
+      text-align: center;
+      color: var(--text-muted);
       font-size: 13px;
-      color: var(--text-main);
-      outline: none;
+      margin-bottom: 14px;
     }
 
-    .input-search:focus {
-      border-color: var(--green);
-      background: #fff;
+    /* ATALHOS RÁPIDOS */
+    .input-search {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 12px;
+      width: 135px;
+      outline: none;
     }
 
     .shortcuts-grid {
@@ -734,103 +559,74 @@
     }
 
     .shortcut-btn {
-      background: var(--bg-white);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      text-align: left;
-      cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-      position: relative;
+      text-align: left;
+      padding: 10px 11px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      cursor: pointer;
     }
 
-    .shortcut-btn:active {
-      transform: scale(0.97);
-      border-color: var(--green);
-    }
-
-    .shortcut-name {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-main);
-      display: -webkit-box;
-      -webkit-line-clamp: 1;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
+    .shortcut-btn:active { background: var(--green-bg); border-color: var(--green-border); }
+    .shortcut-name { font-size: 12px; font-weight: 700; color: var(--text-main); }
+    .shortcut-cat-tag { font-size: 9px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 2px; }
 
     .shortcut-bottom {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       margin-top: 6px;
     }
 
-    .shortcut-price {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--green);
-    }
-
+    .shortcut-price { font-size: 11px; font-weight: 800; color: var(--green); }
     .shortcut-plus {
       font-size: 10px;
       font-weight: 800;
       background: var(--green-bg);
       color: var(--green-dark);
-      border: 1px solid var(--green-border);
-      padding: 1px 6px;
-      border-radius: 6px;
+      padding: 2px 6px;
+      border-radius: 5px;
     }
 
-    /* ================= SCANNER CÓDIGO DE BARRAS ================= */
-    .scanner-viewport {
-      position: relative;
-      width: 100%;
-      height: 210px;
-      background: #0f172a;
+    /* CARDS DE MÉTRICAS NA HOME */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
       border-radius: 14px;
-      overflow: hidden;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      padding: 12px;
     }
 
-    .scanner-viewport video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .stat-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
     }
 
-    .scanner-laser {
-      position: absolute;
-      left: 12%;
-      right: 12%;
-      top: 50%;
-      height: 2px;
-      background: #ef4444;
-      box-shadow: 0 0 8px #ef4444;
-      animation: scanMove 2s infinite ease-in-out;
-      pointer-events: none;
+    .stat-val {
+      font-size: 17px;
+      font-weight: 800;
+      margin-top: 3px;
+      color: var(--text-main);
     }
 
-    @keyframes scanMove {
-      0%, 100% { transform: translateY(-38px); }
-      50% { transform: translateY(38px); }
+    .stat-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
     }
 
-    .scanner-guide-box {
-      position: absolute;
-      inset: 24px 10%;
-      border: 2px solid rgba(255, 255, 255, 0.75);
-      border-radius: 12px;
-      pointer-events: none;
-    }
-
-    /* ================= HISTÓRICO ================= */
+    /* HISTÓRICO */
     .filter-box {
       background: var(--bg-soft);
       border: 1px solid var(--border);
@@ -841,37 +637,34 @@
 
     .filter-chips {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 6px;
       margin-top: 8px;
       flex-wrap: wrap;
     }
 
-    .chip-group {
-      display: flex;
-      gap: 4px;
-    }
+    .chip-group { display: flex; gap: 4px; }
 
     .chip {
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border);
       background: #fff;
-      color: #475569;
+      color: var(--text-muted);
       font-size: 11px;
       font-weight: 700;
-      padding: 5px 9px;
-      border-radius: 8px;
+      padding: 4px 8px;
+      border-radius: 7px;
       cursor: pointer;
     }
 
-    .chip.active-all { background: #1e293b; color: #fff; border-color: #1e293b; }
+    .chip.active-all { background: var(--text-main); color: #fff; border-color: var(--text-main); }
     .chip.active-ok { background: var(--green); color: #fff; border-color: var(--green); }
     .chip.active-over { background: var(--red); color: #fff; border-color: var(--red); }
 
     .history-card {
-      background: #fff;
       border: 1px solid var(--border);
       border-radius: 14px;
+      background: #fff;
       margin-bottom: 10px;
       overflow: hidden;
     }
@@ -897,18 +690,9 @@
       color: var(--text-main);
     }
 
-    .btn-icon-edit {
-      border: 1px solid var(--border-strong);
-      background: var(--bg-soft);
-      border-radius: 6px;
-      padding: 2px 6px;
-      font-size: 11px;
-      cursor: pointer;
-    }
-
     .history-body {
+      border-top: 1px solid #f1f5f9;
       background: var(--bg-soft);
-      border-top: 1px solid var(--border);
       padding: 10px 12px;
     }
 
@@ -916,71 +700,68 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 6px 0;
-      border-bottom: 1px solid var(--border);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 9px;
+      margin-bottom: 5px;
       font-size: 12px;
     }
 
-    .history-item-row:last-child { border-bottom: none; }
-
-    /* ================= BARRA INFERIOR FIXA ================= */
+    /* BARRA INFERIOR FIXA */
     .bottom-bar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      z-index: 35;
-      display: flex;
-      justify-content: center;
-      pointer-events: none;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 9px 10px 14px;
     }
 
     .bottom-inner {
-      width: 100%;
       max-width: 480px;
-      padding: 10px 12px max(14px, env(safe-area-inset-bottom));
-      background: linear-gradient(to top, #ffffff 82%, rgba(255, 255, 255, 0));
-      display: flex;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1.6fr;
       gap: 6px;
-      pointer-events: auto;
     }
 
     .btn-dock-sec {
-      height: 54px;
-      padding: 0 9px;
-      border-radius: 14px;
-      background: #fff;
-      border: 2px solid var(--border-strong);
-      color: var(--text-main);
-      font-size: 10px;
-      font-weight: 800;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      border-radius: 12px;
+      padding: 8px 3px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 2px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-main);
       cursor: pointer;
-      flex-shrink: 0;
     }
 
     .btn-dock-sec.cam {
-      border-color: var(--green);
+      background: var(--green-bg);
+      border-color: var(--green-border);
       color: var(--green-dark);
     }
 
     .btn-dock-sec.ean {
-      border-color: var(--blue);
-      color: var(--blue-dark);
       background: var(--blue-bg);
+      border-color: var(--blue-border);
+      color: var(--blue-dark);
     }
 
     .btn-dock-voice {
-      flex: 1;
-      height: 54px;
       border: none;
-      border-radius: 14px;
-      background: var(--green);
+      background: var(--red);
       color: #fff;
+      border-radius: 12px;
       font-size: 14px;
       font-weight: 800;
       display: flex;
@@ -988,34 +769,24 @@
       justify-content: center;
       gap: 6px;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
     }
 
-    .btn-dock-voice.recording {
-      background: var(--red);
-      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.45);
-      animation: pulse 1.3s infinite;
-    }
+    .btn-dock-voice.recording { background: var(--text-main); }
 
-    @keyframes pulse {
-      0% { transform: scale(0.98); }
-      50% { transform: scale(1.01); }
-      100% { transform: scale(0.98); }
-    }
-
-    /* ================= MODAIS ================= */
+    /* MODAIS */
     .modal-backdrop {
       position: fixed;
       inset: 0;
+      z-index: 50;
       background: rgba(15, 23, 42, 0.55);
-      z-index: 60;
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding: 12px;
+      padding: 10px;
     }
 
-    @media (min-width: 480px) {
+    @media (min-width: 500px) {
       .modal-backdrop { align-items: center; }
     }
 
@@ -1025,38 +796,33 @@
       max-height: 88vh;
       overflow-y: auto;
       background: #fff;
-      border-radius: 22px;
-      padding: 20px;
+      border-radius: 20px;
+      padding: 18px;
       box-shadow: 0 20px 35px rgba(0, 0, 0, 0.2);
     }
 
     .modal-head {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      align-items: center;
+      margin-bottom: 12px;
     }
 
-    .modal-title {
-      font-size: 16px;
-      font-weight: 800;
-    }
+    .modal-title { font-size: 16px; font-weight: 800; }
 
     .btn-close {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
       border: none;
-      background: var(--bg-page);
-      color: var(--text-muted);
+      background: #f1f5f9;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
       font-weight: 800;
       cursor: pointer;
-      flex-shrink: 0;
     }
 
     .field-label {
       display: block;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
       text-transform: uppercase;
       color: var(--text-muted);
@@ -1065,76 +831,78 @@
 
     .field-input {
       width: 100%;
-      border: 2px solid var(--border-strong);
-      border-radius: 12px;
-      padding: 10px 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      border-radius: 11px;
+      padding: 11px 12px;
       font-size: 16px;
       font-weight: 700;
-      color: var(--text-main);
-      outline: none;
       margin-bottom: 12px;
-      background: #fff;
+      outline: none;
     }
 
-    .field-input:focus { border-color: var(--green); }
+    .field-input:focus { border-color: var(--green); background: #fff; }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
     .btn-primary {
       width: 100%;
       border: none;
-      border-radius: 12px;
-      padding: 13px;
       background: var(--green);
       color: #fff;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
+      padding: 13px;
+      border-radius: 12px;
       cursor: pointer;
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
     }
 
     .btn-danger {
-      border: 1px solid var(--red-border);
-      border-radius: 12px;
-      padding: 13px 16px;
+      border: none;
       background: var(--red-bg);
       color: var(--red);
-      font-size: 14px;
       font-weight: 800;
+      padding: 13px 15px;
+      border-radius: 12px;
       cursor: pointer;
     }
 
-    .quick-pills {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
+    .btn-sm {
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
+    .btn-sm.green { background: var(--green-bg); color: var(--green-dark); border-color: var(--green-border); }
+    .btn-sm.red { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+    .btn-sm.amber { background: var(--amber-bg); color: var(--amber-dark); border-color: var(--amber-border); }
+
+    .quick-pills { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
     .pill-btn {
-      padding: 8px;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
+      flex: 1;
+      border: 1px solid var(--border);
       background: var(--bg-soft);
+      padding: 7px 8px;
+      border-radius: 8px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .ai-result-card {
       background: var(--bg-soft);
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
       font-size: 13px;
     }
 
@@ -1142,12 +910,55 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       padding: 8px 10px;
-      background: var(--bg-soft);
       border: 1px solid var(--border);
       border-radius: 10px;
+      background: #fff;
       margin-bottom: 6px;
-      font-size: 13px;
+      font-size: 12px;
+    }
+
+    .shortcut-manage-row.editing {
+      border-color: var(--amber);
+      background: var(--amber-bg);
+    }
+
+    /* SCANNER DE CÓDIGO DE BARRAS */
+    .scanner-viewport {
+      position: relative;
+      width: 100%;
+      height: 210px;
+      background: #0f172a;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .scanner-viewport video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .scanner-guide-box {
+      position: absolute;
+      inset: 24% 12%;
+      border: 2px solid #10b981;
+      border-radius: 10px;
+      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.45);
+      pointer-events: none;
+    }
+
+    .scanner-laser {
+      position: absolute;
+      left: 14%;
+      right: 14%;
+      top: 50%;
+      height: 2px;
+      background: #ef4444;
+      box-shadow: 0 0 8px #ef4444;
+      pointer-events: none;
     }
 
     .toast {
@@ -1155,14 +966,14 @@
       top: 14px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 80;
-      background: #0f172a;
+      z-index: 60;
+      background: var(--text-main);
       color: #fff;
+      padding: 8px 14px;
+      border-radius: 99px;
       font-size: 12px;
       font-weight: 700;
-      padding: 10px 16px;
-      border-radius: 99px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
       white-space: nowrap;
     }
   </style>
@@ -1170,191 +981,164 @@
 <body>
   <div id="toast" class="toast hidden"></div>
 
-  <div class="app-container">
-    <!-- ==================== CABEÇALHO ==================== -->
+  <div class="app-shell">
+    <!-- ==================== TOPO ==================== -->
     <header class="header">
-      <div class="header-top">
+      <div class="nav-bar">
         <div class="brand" onclick="mudarAba('INICIO')">
-          <div class="brand-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
-              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-            </svg>
-          </div>
-          <div>
-            <div class="brand-title">MarketFlash</div>
-            <div class="brand-sub">Compras ágeis no mercado</div>
-          </div>
+          <div class="brand-icon">🛒</div>
+          <span>MercadoFlash IA</span>
         </div>
-
-        <nav class="nav-tabs">
-          <button id="tab-inicio" class="nav-btn active" onclick="mudarAba('INICIO')">Início</button>
-          <button id="tab-compras" class="nav-btn" onclick="mudarAba('COMPRAS')">Lista</button>
-          <button id="tab-historico" class="nav-btn" onclick="mudarAba('HISTORICO')">Histórico</button>
-          <button id="tab-config" class="nav-btn" onclick="mudarAba('CONFIG')" aria-label="Configurações">⚙️</button>
-        </nav>
+        <div class="nav-tabs">
+          <button id="tab-inicio" class="nav-tab active" onclick="mudarAba('INICIO')">Início</button>
+          <button id="tab-compras" class="nav-tab" onclick="mudarAba('COMPRAS')">Lista</button>
+          <button id="tab-historico" class="nav-tab" onclick="mudarAba('HISTORICO')">Histórico</button>
+          <button id="tab-config" class="nav-tab" onclick="mudarAba('CONFIG')">Ajustes</button>
+        </div>
       </div>
 
-      <!-- NOME DA LISTA + CRONÔMETRO + PLACAR DUPLO (EXIBIDO APENAS NA ABA LISTA) -->
-      <div id="header-compras-bar" class="header-subbar hidden">
-        <div class="list-name-bar" onclick="abrirModalRenomearListaAtiva()">
-          <div style="display:flex; align-items:center; gap:6px; min-width:0;">
-            <span>🛒</span>
-            <span id="lista-ativa-nome" class="list-name-text">Compra do Mês</span>
+      <!-- BARRAS EXCLUSIVAS DA ABA LISTA -->
+      <div id="header-compras-bar" class="hidden">
+        <div class="list-name-strip">
+          <div style="min-width:0; flex:1;">
+            <span class="list-name-label">Lista Atual</span>
+            <div id="lista-ativa-nome" class="list-name-title">Compra de Hoje</div>
           </div>
-          <span style="font-size:11px; font-weight:700; color:var(--green-dark); flex-shrink:0;">✏️ Renomear</span>
+          <button class="btn-icon-edit" onclick="abrirModalRenomearListaAtiva()">✏️ Nome</button>
+          <button class="btn-icon-edit" onclick="abrirModalNovaLista()">+ Nova</button>
         </div>
 
         <div class="timer-bar">
           <div class="timer-left">
-            <div id="timer-icon-box" class="timer-badge">⏱️</div>
+            <div id="timer-icon-box" class="timer-badge">⏱</div>
             <div>
               <span id="timer-status-label" class="timer-label">Tempo de Compra</span>
-              <span id="timer-display" class="timer-value mono">00:00</span>
+              <span id="timer-display" class="timer-clock mono">00:00</span>
             </div>
           </div>
           <button id="btn-timer-toggle" class="btn-timer start" onclick="alternarTimer()">▶ Iniciar</button>
         </div>
 
         <div class="finance-grid">
-          <div class="finance-card">
-            <div class="card-kicker">
-              <span id="soma-unidades">Soma (0 un)</span>
+          <div id="card-carteira" class="fin-card wallet" onclick="abrirModalCarteira()">
+            <div class="fin-top">
+              <span id="carteira-limite-label">Carteira (R$ 300)</span>
+              <span>✎</span>
             </div>
-            <div class="card-amount mono">
-              <span id="soma-valor">R$ 0,00</span>
-            </div>
+            <div id="carteira-saldo" class="fin-value mono">R$ 300,00</div>
+            <div id="carteira-status-tag" class="fin-sub">Restante</div>
           </div>
 
-          <button id="card-carteira" class="finance-card wallet" onclick="abrirModalCarteira()">
-            <div class="card-kicker">
-              <span id="carteira-limite-label">Carteira (R$ 300)</span>
-              <span>✏️</span>
+          <div class="fin-card">
+            <div class="fin-top">
+              <span id="soma-unidades">Soma (0 un)</span>
+              <span>🛒</span>
             </div>
-            <div class="card-amount mono">
-              <span id="carteira-saldo">R$ 300,00</span>
-              <span id="carteira-status-tag" class="card-tag">Restante</span>
-            </div>
-          </button>
+            <div id="soma-valor" class="fin-value mono">R$ 0,00</div>
+            <div class="fin-sub">Total no carrinho</div>
+          </div>
         </div>
       </div>
     </header>
 
     <!-- ==================== ABA 0: PÁGINA INICIAL ==================== -->
-    <main id="view-inicio" class="main-home">
+    <main id="view-inicio" class="main no-dock">
       <div class="hero-card">
-        <div class="hero-kicker">Pronto para ir ao mercado?</div>
-        <div class="hero-title">Nova Lista de Compras</div>
-        <div class="hero-desc">Dê um nome à sua compra, defina o limite da carteira e registre os itens por código de barras, voz, foto ou atalhos.</div>
-        <div class="hero-actions">
-          <button class="btn-hero-main" onclick="abrirModalNovaLista()">+ Nova Lista</button>
-          <button class="btn-hero-sec" onclick="abrirModalCarteira()">💳 Carteira</button>
+        <span class="hero-tag">Planejador de Supermercado</span>
+        <h1 class="hero-title">Pronto para ir às compras?</h1>
+        <p class="hero-sub">Crie uma lista com nome, defina o limite da carteira e acompanhe tudo em tempo real.</p>
+        <button class="btn-hero" onclick="abrirModalNovaLista()">+ Criar Nova Lista de Compras</button>
+        <button class="btn-hero-sec" onclick="abrirModalCeiaIA()">🎄 Chef Econômico da Ceia (IA)</button>
+      </div>
+
+      <div id="home-lista-ativa" class="active-banner hidden">
+        <div>
+          <div style="font-size:10px; font-weight:800; text-transform:uppercase; color:var(--amber-dark);">Lista em Andamento</div>
+          <div id="home-ativa-titulo" style="font-size:14px; font-weight:800; color:var(--text-main);">Compra Atual</div>
+          <div id="home-ativa-resumo" class="mono" style="font-size:12px; font-weight:700; color:var(--text-muted);">0 itens • R$ 0,00</div>
+        </div>
+        <button class="btn-finish" onclick="mudarAba('COMPRAS')">Continuar →</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card" style="cursor:pointer;" onclick="abrirModalCarteira()">
+          <span class="stat-label">Limite da Carteira ✎</span>
+          <div id="home-carteira-valor" class="stat-val mono" style="color:var(--green);">R$ 300,00</div>
+          <div class="stat-sub">Toque para ajustar</div>
+        </div>
+        <div class="stat-card" style="cursor:pointer;" onclick="mudarAba('HISTORICO')">
+          <span class="stat-label">Total no Histórico</span>
+          <div id="home-gasto-mes" class="stat-val mono">R$ 0,00</div>
+          <div id="home-tempo-medio" class="stat-sub">0 compras salvas</div>
         </div>
       </div>
 
-      <!-- Função IA 1: Planejador de Ceia por Orçamento -->
-      <div class="ceia-promo-card" onclick="abrirModalCeiaIA()">
-        <div style="flex:1;">
-          <div style="font-size:10px; font-weight:800; color:var(--red-dark); text-transform:uppercase;">🎄 Especial Fim de Ano • IA</div>
-          <div style="font-size:14px; font-weight:800; color:var(--text-main); margin:2px 0;">Chef Econômico da Ceia</div>
-          <div style="font-size:11px; color:var(--text-muted); font-weight:600;">Diga quantas pessoas e quanto quer gastar — a IA monta o cardápio e joga a lista no carrinho.</div>
-        </div>
-        <span class="btn-sm" style="background:var(--red); color:#fff; border-color:var(--red); flex-shrink:0;">Montar →</span>
-      </div>
-
-      <!-- Banner se houver lista em andamento -->
-      <div id="home-lista-ativa" class="active-session-card hidden">
-        <div style="min-width:0; flex:1;">
-          <div id="home-ativa-titulo" style="font-size:12px; font-weight:800; color:var(--green-dark); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Lista em andamento</div>
-          <div id="home-ativa-resumo" class="mono" style="font-size:15px; font-weight:800; margin-top:2px;"></div>
-        </div>
-        <button class="btn-sm green" style="padding:10px 14px; flex-shrink:0;" onclick="mudarAba('COMPRAS')">Continuar →</button>
-      </div>
-
-      <!-- Cards: Carteira Atual + Resumo do Mês -->
-      <div class="home-grid-2">
-        <div class="home-stat-card clickable" onclick="abrirModalCarteira()">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span class="section-title">Carteira</span>
-            <span style="font-size:12px;">✏️</span>
-          </div>
-          <div id="home-carteira-valor" class="home-stat-val mono" style="color:var(--green);">R$ 300,00</div>
-          <div class="home-stat-sub">Toque p/ alterar limite</div>
-        </div>
-
-        <div class="home-stat-card">
-          <span class="section-title">Gasto Total</span>
-          <div id="home-gasto-mes" class="home-stat-val mono">R$ 0,00</div>
-          <div id="home-tempo-medio" class="home-stat-sub">Média: 00:00 / compra</div>
-        </div>
-      </div>
-
-      <!-- Última Compra Realizada -->
-      <div id="home-ultima-compra-box" class="filter-box hidden" style="padding:14px; margin-bottom:16px;">
-        <div class="section-header" style="margin-bottom:4px;">
-          <span id="home-ultima-nome" style="font-size:13px; font-weight:800; color:var(--text-main);">Última Compra</span>
-          <span id="home-ultima-data" style="font-size:11px; color:var(--text-muted); font-weight:600;"></span>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <div>
-            <div id="home-ultima-valor" class="mono" style="font-size:18px; font-weight:800;"></div>
-            <div id="home-ultima-detalhes" style="font-size:12px; color:var(--text-muted); font-weight:600;"></div>
-          </div>
+      <div id="home-ultima-compra-box" class="hidden" style="margin-bottom:14px;">
+        <div class="section-header">
+          <span class="section-title">Última Compra Finalizada</span>
           <button class="btn-sm green" onclick="repetirUltimaCompra()">📋 Repetir Lista</button>
         </div>
+        <div class="history-card" style="margin-bottom:0; padding:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong id="home-ultima-nome" style="font-size:14px;">Compra</strong>
+            <span id="home-ultima-data" style="font-size:11px; color:var(--text-muted);"></span>
+          </div>
+          <div id="home-ultima-valor" class="mono" style="font-size:17px; font-weight:800; color:var(--green); margin:3px 0;">R$ 0,00</div>
+          <div id="home-ultima-detalhes" style="font-size:11px; color:var(--text-muted);"></div>
+        </div>
       </div>
 
-      <!-- Atalhos Mais Usados -->
       <div class="section-header">
-        <span class="section-title">Atalhos Rápidos (1 Toque)</span>
-        <div style="display:flex; gap:6px;">
+        <span class="section-title">Acesso Rápido aos Produtos</span>
+        <div style="display:flex; gap:5px;">
           <button class="btn-sm green" onclick="abrirModalGerenciarAtalhos()">+ Atalho</button>
-          <button class="btn-sm" onclick="mudarAba('COMPRAS')">Lista</button>
+          <button class="btn-sm amber" onclick="abrirModalCategorias()">🏷️ Categorias</button>
         </div>
       </div>
       <div id="home-atalhos-grid" class="shortcuts-grid"></div>
     </main>
 
-    <!-- ==================== ABA 1: LISTA DE COMPRAS ==================== -->
+    <!-- ==================== ABA 1: LISTA ATIVA ==================== -->
     <main id="view-compras" class="main hidden">
-      <!-- Barra Rápida de Ferramentas Inteligentes -->
       <div class="ai-tools-strip">
-        <button class="ai-pill-btn blue" onclick="abrirModalBarcode()">📊 Ler Cód. Barras</button>
-        <button class="ai-pill-btn festive" onclick="abrirModalCeiaIA()">🎄 Chef Ceia IA</button>
-        <button class="ai-pill-btn amber" onclick="abrirModalRaioX()">⚖️ Raio-X R$/kg</button>
-        <button class="ai-pill-btn" onclick="abrirModalGerenciarAtalhos()">⚡ + Atalho</button>
+        <button class="ai-pill-btn" onclick="abrirModalCeiaIA()">🎄 Chef Ceia IA</button>
+        <button class="ai-pill-btn amber" onclick="abrirModalRaioX()">⚖️ Raio-X Embalagem</button>
+        <button class="ai-pill-btn" onclick="abrirModalBarcode()">📊 Ler Código Barras</button>
       </div>
 
       <div id="voice-banner" class="voice-banner hidden">
-        <div class="voice-banner-title">🔴 Ouvindo... Fale quantidade, item e preço</div>
-        <div id="voice-live-text" class="voice-banner-text">Ex: "Dois leites seis e cinquenta"</div>
+        <div class="voice-status">● Ouvindo — Fale agora...</div>
+        <div id="voice-live-text" class="voice-transcript">"Dois leites seis e cinquenta"</div>
       </div>
 
-      <div id="ocr-banner" class="ocr-banner hidden">⏳ Lendo etiqueta...</div>
+      <div id="ocr-banner" class="ocr-banner hidden">Lendo preço da etiqueta...</div>
 
       <div class="section-header">
         <span id="carrinho-titulo" class="section-title">No Carrinho (0)</span>
-        <div style="display:flex; gap:6px;">
-          <button class="btn-sm" onclick="abrirModalNovo()">⌨️ Digitar</button>
-          <button id="btn-finalizar" class="btn-sm green hidden" onclick="finalizarCompras()">✓ Finalizar</button>
-        </div>
+        <button id="btn-finalizar" class="btn-finish hidden" onclick="finalizarCompras()">✓ Finalizar</button>
       </div>
 
       <div id="carrinho-vazio" class="empty-box">
-        <h3>Carrinho vazio</h3>
-        <p>Leia o <strong>código de barras</strong>, fale no microfone, fotografe a etiqueta ou toque em um atalho rápido abaixo.</p>
+        <p style="font-weight:700; color:#475569; margin-bottom:3px;">Seu carrinho está vazio</p>
+        <p style="font-size:12px;">Use <strong>Barras</strong>, <strong>Etiqueta</strong>, <strong>Falar</strong>, <strong>Digitar</strong> ou toque nos atalhos abaixo.</p>
       </div>
 
-      <div id="carrinho-lista" class="cart-list"></div>
+      <div id="carrinho-lista"></div>
 
-      <!-- ATALHOS DE 1 TOQUE -->
-      <div class="section-header" style="margin-top: 8px; flex-wrap: wrap;">
+      <div class="section-header" style="margin-top:16px; flex-wrap: wrap;">
         <span class="section-title">Adicionar com 1 Toque</span>
-        <div style="display:flex; gap:6px; align-items:center;">
+        <div style="display:flex; gap:5px; align-items:center;">
           <button class="btn-sm green" style="padding:5px 8px; font-size:11px;" onclick="abrirModalGerenciarAtalhos()">+ Atalho</button>
-          <input id="filtro-catalogo" class="input-search" type="text" placeholder="Filtrar..." oninput="renderizarCatalogo()" style="width: 115px;" />
+          <button class="btn-sm amber" style="padding:5px 8px; font-size:11px;" onclick="abrirModalCategorias()">🏷️ Categorias</button>
         </div>
       </div>
+
+      <!-- Filtro de Categorias + Busca dos Atalhos -->
+      <div style="display:flex; gap:6px; align-items:center; margin-bottom:8px;">
+        <div id="catalogo-categorias-strip" class="ai-tools-strip" style="flex:1; margin-bottom:0; padding-bottom:2px;"></div>
+        <input id="filtro-catalogo" class="input-search" type="text" placeholder="Buscar..." oninput="renderizarCatalogo()" style="width: 95px; flex-shrink:0;" />
+      </div>
+
       <div id="catalogo-grid" class="shortcuts-grid"></div>
     </main>
 
@@ -1407,12 +1191,15 @@
       </div>
 
       <div class="filter-box" style="padding: 16px;">
-        <div class="section-header" style="margin-bottom:6px;">
-          <h3 style="font-size:14px; font-weight:800;">⚡ Atalhos de 1 Toque</h3>
-          <button class="btn-sm green" onclick="abrirModalGerenciarAtalhos()">Gerenciar</button>
+        <div class="section-header" style="margin-bottom:6px; flex-wrap:wrap;">
+          <h3 style="font-size:14px; font-weight:800;">⚡ Atalhos e Categorias</h3>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-sm green" onclick="abrirModalGerenciarAtalhos()">Atalhos</button>
+            <button class="btn-sm amber" onclick="abrirModalCategorias()">Categorias</button>
+          </div>
         </div>
         <p style="font-size:12px; color:var(--text-muted);">
-          Adicione, edite ou remova seus itens frequentes para montar sua lista com um único toque.
+          Cadastre, edite ou remova seus itens frequentes e organize por setores do supermercado.
         </p>
       </div>
     </main>
@@ -1470,7 +1257,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: GERENCIAR ATALHOS RÁPIDOS ==================== -->
+  <!-- ==================== MODAL: GERENCIAR ATALHOS RÁPIDOS (CRIAR, EDITAR E APAGAR) ==================== -->
   <div id="modal-atalhos" class="modal-backdrop hidden" onclick="if(event.target===this) fecharModais()">
     <div class="modal-card">
       <div class="modal-head">
@@ -1478,19 +1265,63 @@
         <button type="button" class="btn-close" onclick="fecharModais()">✕</button>
       </div>
 
-      <form onsubmit="salvarNovoAtalho(event)" style="background:var(--bg-soft); padding:12px; border-radius:14px; border:1px solid var(--border); margin-bottom:14px;">
-        <label class="field-label">Novo Atalho Rápido</label>
-        <input id="atalho-novo-nome" class="field-input" type="text" required placeholder="Ex: Panetone Gotas 400g, Leite 1L..." style="margin-bottom:8px;" />
-        <div style="display:flex; gap:8px; align-items:center;">
-          <input id="atalho-novo-preco" class="field-input mono" type="text" inputmode="decimal" placeholder="Preço R$ (ex: 14,90)" style="margin-bottom:0; flex:1;" />
-          <button type="submit" class="btn-primary" style="width:auto; padding:11px 16px;">+ Salvar</button>
+      <form onsubmit="salvarAtalhoForm(event)" style="background:var(--bg-soft); padding:12px; border-radius:14px; border:1px solid var(--border); margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+          <label id="atalho-form-titulo" class="field-label" style="margin-bottom:0;">Novo Atalho Rápido</label>
+          <button id="btn-cancelar-edicao-atalho" type="button" class="btn-sm hidden" style="padding:2px 7px; font-size:10px;" onclick="cancelarEdicaoAtalho()">Cancelar Edição</button>
         </div>
+
+        <input id="atalho-novo-nome" class="field-input" type="text" required placeholder="Ex: Panetone Gotas 400g, Leite 1L..." style="margin-bottom:8px;" />
+
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div>
+            <label class="field-label">Preço R$</label>
+            <input id="atalho-novo-preco" class="field-input mono" type="text" inputmode="decimal" placeholder="14,90" style="margin-bottom:0;" />
+          </div>
+          <div>
+            <label class="field-label">Categoria</label>
+            <select id="atalho-novo-categoria" class="field-input" style="margin-bottom:0; font-size:14px;"></select>
+          </div>
+        </div>
+
+        <button id="btn-submit-atalho" type="submit" class="btn-primary" style="padding:11px;">+ Salvar Atalho</button>
+      </form>
+
+      <div class="section-header" style="flex-wrap:wrap;">
+        <span id="atalhos-contagem" class="section-title">Seus Atalhos Salvos (0)</span>
+        <div style="display:flex; gap:5px;">
+          <button type="button" class="btn-sm amber" style="padding:4px 8px; font-size:11px;" onclick="limparAtalhosDuplicados()">🧹 Limpar Duplicados</button>
+          <button type="button" class="btn-sm" style="padding:4px 8px; font-size:11px;" onclick="abrirModalCategorias()">🏷️ Categorias</button>
+        </div>
+      </div>
+
+      <input id="busca-gerenciar-atalhos" class="input-search" type="text" placeholder="Filtrar atalhos salvos..." oninput="renderizarListaGerenciarAtalhos()" style="width:100%; margin-bottom:8px;" />
+
+      <div id="lista-gerenciar-atalhos" style="max-height: 240px; overflow-y: auto;"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: GERENCIAR CATEGORIAS ==================== -->
+  <div id="modal-categorias" class="modal-backdrop hidden" onclick="if(event.target===this) fecharModais()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="modal-title">🏷️ Categorias dos Atalhos</span>
+        <button type="button" class="btn-close" onclick="fecharModais()">✕</button>
+      </div>
+
+      <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+        Crie setores para organizar seus produtos rápidos (ex: Hortifruti, Açougue, Ceia, Limpeza):
+      </p>
+
+      <form onsubmit="salvarNovaCategoria(event)" style="display:flex; gap:8px; margin-bottom:14px;">
+        <input id="nova-categoria-nome" class="field-input" type="text" required placeholder="Nome da nova categoria..." style="margin-bottom:0; flex:1;" />
+        <button type="submit" class="btn-primary" style="width:auto; padding:11px 16px;">+ Criar</button>
       </form>
 
       <div class="section-header">
-        <span id="atalhos-contagem" class="section-title">Seus Atalhos Salvos (0)</span>
+        <span id="categorias-contagem" class="section-title">Categorias Cadastradas (0)</span>
       </div>
-      <div id="lista-gerenciar-atalhos" style="max-height: 240px; overflow-y: auto;"></div>
+      <div id="lista-gerenciar-categorias" style="max-height: 250px; overflow-y: auto;"></div>
     </div>
   </div>
 
@@ -1525,7 +1356,7 @@
         <button type="button" class="pill-btn" onclick="document.getElementById('ceia-prefs').value='Sem uva-passa, com pernil e salpicão'">Sem Passas</button>
       </div>
 
-      <button id="btn-gerar-ceia" type="button" class="btn-primary" onclick="gerarCardapioCeiaIA()">✨ Gerar Cardápio & Lista</button>
+      <button id="btn-gerar-ceia" type="button" class="btn-primary" onclick="gerarCardapioCeiaIA()">✨ Gerar Cardápio &amp; Lista</button>
 
       <div id="ceia-resultado-box" class="hidden" style="margin-top:14px;">
         <div id="ceia-cardapio-texto" class="ai-result-card"></div>
@@ -1649,10 +1480,17 @@
           <input id="novo-qtd" class="field-input mono" type="number" min="1" inputmode="numeric" value="1" />
         </div>
       </div>
-      <label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:12px; cursor:pointer;">
-        <input id="novo-salvar-atalho" type="checkbox" checked style="width:16px; height:16px; accent-color:var(--green);" />
+
+      <label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:8px; cursor:pointer;">
+        <input id="novo-salvar-atalho" type="checkbox" checked onchange="document.getElementById('novo-cat-wrap').classList.toggle('hidden', !this.checked)" style="width:16px; height:16px; accent-color:var(--green);" />
         <span>Salvar também nos atalhos de 1 toque</span>
       </label>
+
+      <div id="novo-cat-wrap">
+        <label class="field-label">Categoria do Atalho</label>
+        <select id="novo-categoria" class="field-input" style="font-size:14px;"></select>
+      </div>
+
       <button type="submit" class="btn-primary">+ Adicionar ao Carrinho</button>
     </form>
   </div>
@@ -1730,21 +1568,33 @@
 
   <script>
     // ================= ESTADO E PERSISTÊNCIA =================
+    const CATEGORIAS_INICIAIS = [
+      "Geral",
+      "Hortifruti",
+      "Açougue",
+      "Padaria",
+      "Laticínios",
+      "Mercearia",
+      "Bebidas",
+      "Limpeza",
+      "Ceia"
+    ];
+
     const CATALOGO_INICIAL = [
-      { nome: "Banana Prata (kg)", preco: 6.99 },
-      { nome: "Manga Tommy (kg)", preco: 5.49 },
-      { nome: "Ovos Brancos (30 un)", preco: 21.90 },
-      { nome: "Pão Integral 100%", preco: 9.50 },
-      { nome: "Creme de Ricota", preco: 8.90 },
-      { nome: "Iogurte Natural", preco: 3.80 },
-      { nome: "Aveia em Flocos", preco: 5.90 },
-      { nome: "Farinha Láctea", preco: 8.50 },
-      { nome: "Mel Silvestre", preco: 16.00 },
-      { nome: "Paçoca Rolha", preco: 7.50 },
-      { nome: "Peito de Frango (kg)", preco: 18.90 },
-      { nome: "Arroz Integral 5kg", preco: 26.90 },
-      { nome: "Feijão Carioca 1kg", preco: 7.90 },
-      { nome: "Azeite Extra Virgem", preco: 38.90 }
+      { nome: "Banana Prata (kg)", preco: 6.99, categoria: "Hortifruti" },
+      { nome: "Manga Tommy (kg)", preco: 5.49, categoria: "Hortifruti" },
+      { nome: "Ovos Brancos (30 un)", preco: 21.90, categoria: "Laticínios" },
+      { nome: "Pão Integral 100%", preco: 9.50, categoria: "Padaria" },
+      { nome: "Creme de Ricota", preco: 8.90, categoria: "Laticínios" },
+      { nome: "Iogurte Natural", preco: 3.80, categoria: "Laticínios" },
+      { nome: "Aveia em Flocos", preco: 5.90, categoria: "Mercearia" },
+      { nome: "Farinha Láctea", preco: 8.50, categoria: "Mercearia" },
+      { nome: "Mel Silvestre", preco: 16.00, categoria: "Mercearia" },
+      { nome: "Paçoca Rolha", preco: 7.50, categoria: "Mercearia" },
+      { nome: "Peito de Frango (kg)", preco: 18.90, categoria: "Açougue" },
+      { nome: "Arroz Integral 5kg", preco: 26.90, categoria: "Mercearia" },
+      { nome: "Feijão Carioca 1kg", preco: 7.90, categoria: "Mercearia" },
+      { nome: "Azeite Extra Virgem", preco: 38.90, categoria: "Mercearia" }
     ];
 
     function lerStorage(chave, padrao) {
@@ -1771,7 +1621,14 @@
       aba: "INICIO",
       nomeListaAtiva: localStorage.getItem("mf_nome_lista_ativa") || nomePadraoData(),
       itens: lerStorage("mf_itens", []),
-      catalogo: lerStorage("mf_catalogo", CATALOGO_INICIAL),
+      categorias: lerStorage("mf_categorias", CATEGORIAS_INICIAIS),
+      catalogo: lerStorage("mf_catalogo", CATALOGO_INICIAL).map(it => ({
+        nome: it.nome,
+        preco: Number(it.preco) || 0,
+        categoria: it.categoria || "Geral"
+      })),
+      categoriaFiltroAtiva: "TODAS",
+      atalhoEditandoIndex: null,
       eanDb: lerStorage("mf_ean_db", {}),
       historico: lerStorage("mf_historico", []),
       limiteCarteira: parseFloat(localStorage.getItem("mf_carteira")) || 300.00,
@@ -1915,7 +1772,6 @@
       btnBuscar.disabled = true;
 
       try {
-        // 1. Verifica primeiro no histórico local (já tem nome + último preço pago)
         if (state.eanDb[ean]) {
           const salvo = state.eanDb[ean];
           fecharModais();
@@ -1924,7 +1780,6 @@
           return;
         }
 
-        // 2. Consulta API pública Open Food Facts
         const resp = await fetch("https://world.openfoodfacts.org/api/v2/product/" + encodeURIComponent(ean) + ".json");
         let nomeEncontrado = "";
         if (resp.ok) {
@@ -2035,7 +1890,11 @@
       document.getElementById("tab-config").classList.toggle("active", novaAba === "CONFIG");
 
       if (novaAba === "INICIO") renderizarInicio();
-      if (novaAba === "COMPRAS") renderizarNomeListaAtiva();
+      if (novaAba === "COMPRAS") {
+        renderizarNomeListaAtiva();
+        renderizarCategoriasStrip();
+        renderizarCatalogo();
+      }
       if (novaAba === "HISTORICO") renderizarHistorico();
       if (novaAba === "CONFIG") {
         document.getElementById("input-gemini-key").value = state.geminiKey;
@@ -2184,7 +2043,10 @@
           mudarAba("COMPRAS");
         };
         btn.innerHTML = `
-          <span class="shortcut-name">${escapeHtml(item.nome)}</span>
+          <div>
+            <div class="shortcut-cat-tag">${escapeHtml(item.categoria || "Geral")}</div>
+            <span class="shortcut-name">${escapeHtml(item.nome)}</span>
+          </div>
           <div class="shortcut-bottom">
             <span class="shortcut-price mono">${formatarMoeda(item.preco)}</span>
             <span class="shortcut-plus">+1</span>
@@ -2199,62 +2061,263 @@
       repetirCompra(state.historico[0].id);
     }
 
-    // ================= GERENCIADOR DE ATALHOS (1 TOQUE) =================
+    // ================= CATEGORIAS E GERENCIADOR DE ATALHOS (CRIAR / EDITAR / APAGAR) =================
+    function popularSelectCategorias(selectId, valorSelecionado) {
+      const sel = document.getElementById(selectId);
+      if (!sel) return;
+      sel.innerHTML = "";
+      state.categorias.forEach(cat => {
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = cat;
+        if (valorSelecionado && cat.toLowerCase() === valorSelecionado.toLowerCase()) {
+          opt.selected = true;
+        }
+        sel.appendChild(opt);
+      });
+    }
+
+    function abrirModalCategorias() {
+      fecharModais();
+      document.getElementById("nova-categoria-nome").value = "";
+      renderizarListaGerenciarCategorias();
+      document.getElementById("modal-categorias").classList.remove("hidden");
+      setTimeout(() => document.getElementById("nova-categoria-nome").focus(), 100);
+    }
+
+    function salvarNovaCategoria(e) {
+      e.preventDefault();
+      const nome = document.getElementById("nova-categoria-nome").value.trim();
+      if (!nome) return;
+
+      const jaExiste = state.categorias.some(c => c.toLowerCase() === nome.toLowerCase());
+      if (jaExiste) {
+        mostrarToast("Essa categoria já existe!");
+        return;
+      }
+
+      state.categorias.push(nome);
+      salvarStorage("mf_categorias", state.categorias);
+      document.getElementById("nova-categoria-nome").value = "";
+      renderizarListaGerenciarCategorias();
+      renderizarCategoriasStrip();
+      mostrarToast("Categoria \"" + nome + "\" criada!");
+    }
+
+    function excluirCategoria(index) {
+      const cat = state.categorias[index];
+      if (!cat || cat === "Geral") {
+        mostrarToast("A categoria Geral não pode ser removida.");
+        return;
+      }
+      state.categorias.splice(index, 1);
+      state.catalogo.forEach(item => {
+        if ((item.categoria || "").toLowerCase() === cat.toLowerCase()) {
+          item.categoria = "Geral";
+        }
+      });
+      if (state.categoriaFiltroAtiva.toLowerCase() === cat.toLowerCase()) {
+        state.categoriaFiltroAtiva = "TODAS";
+      }
+      salvarStorage("mf_categorias", state.categorias);
+      salvarStorage("mf_catalogo", state.catalogo);
+      renderizarListaGerenciarCategorias();
+      renderizarTudo();
+      mostrarToast("Categoria removida");
+    }
+
+    function renderizarListaGerenciarCategorias() {
+      document.getElementById("categorias-contagem").textContent = "Categorias Cadastradas (" + state.categorias.length + ")";
+      const box = document.getElementById("lista-gerenciar-categorias");
+      box.innerHTML = "";
+      state.categorias.forEach((cat, idx) => {
+        const qtdItens = state.catalogo.filter(i => (i.categoria || "Geral").toLowerCase() === cat.toLowerCase()).length;
+        const row = document.createElement("div");
+        row.className = "shortcut-manage-row";
+        row.innerHTML = `
+          <div>
+            <strong>🏷️ ${escapeHtml(cat)}</strong>
+            <span style="font-size:11px; color:var(--text-muted); margin-left:6px;">(${qtdItens} atalho${qtdItens === 1 ? "" : "s"})</span>
+          </div>
+          ${cat === "Geral"
+            ? `<span style="font-size:10px; font-weight:700; color:var(--text-muted);">Padrão</span>`
+            : `<button type="button" class="btn-sm red" style="padding:4px 8px; font-size:11px;" onclick="excluirCategoria(${idx})">🗑️ Apagar</button>`
+          }
+        `;
+        box.appendChild(row);
+      });
+    }
+
+    function setFiltroCategoria(cat) {
+      state.categoriaFiltroAtiva = cat;
+      renderizarCategoriasStrip();
+      renderizarCatalogo();
+    }
+
+    function renderizarCategoriasStrip() {
+      const strip = document.getElementById("catalogo-categorias-strip");
+      if (!strip) return;
+      strip.innerHTML = "";
+
+      const todasBtn = document.createElement("button");
+      todasBtn.type = "button";
+      todasBtn.className = "ai-pill-btn" + (state.categoriaFiltroAtiva === "TODAS" ? " active-cat" : "");
+      todasBtn.textContent = "Todas";
+      todasBtn.onclick = () => setFiltroCategoria("TODAS");
+      strip.appendChild(todasBtn);
+
+      state.categorias.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ai-pill-btn" + (state.categoriaFiltroAtiva === cat ? " active-cat" : "");
+        btn.textContent = cat;
+        btn.onclick = () => setFiltroCategoria(cat);
+        strip.appendChild(btn);
+      });
+    }
+
     function abrirModalGerenciarAtalhos() {
-      document.getElementById("atalho-novo-nome").value = "";
-      document.getElementById("atalho-novo-preco").value = "";
+      fecharModais();
+      cancelarEdicaoAtalho();
+      document.getElementById("busca-gerenciar-atalhos").value = "";
+      popularSelectCategorias("atalho-novo-categoria", "Geral");
       renderizarListaGerenciarAtalhos();
       document.getElementById("modal-atalhos").classList.remove("hidden");
       setTimeout(() => document.getElementById("atalho-novo-nome").focus(), 100);
     }
 
-    function salvarNovoAtalho(e) {
+    function iniciarEdicaoAtalho(index) {
+      const item = state.catalogo[index];
+      if (!item) return;
+      state.atalhoEditandoIndex = index;
+
+      document.getElementById("atalho-form-titulo").textContent = "✏️ Editando Atalho";
+      document.getElementById("btn-cancelar-edicao-atalho").classList.remove("hidden");
+      document.getElementById("btn-submit-atalho").textContent = "✓ Atualizar Atalho";
+      document.getElementById("btn-submit-atalho").style.background = "var(--amber-dark)";
+
+      document.getElementById("atalho-novo-nome").value = item.nome;
+      document.getElementById("atalho-novo-preco").value = item.preco > 0 ? String(item.preco).replace(".", ",") : "";
+      popularSelectCategorias("atalho-novo-categoria", item.categoria || "Geral");
+
+      renderizarListaGerenciarAtalhos();
+      document.getElementById("atalho-novo-nome").focus();
+    }
+
+    function cancelarEdicaoAtalho() {
+      state.atalhoEditandoIndex = null;
+      document.getElementById("atalho-form-titulo").textContent = "Novo Atalho Rápido";
+      document.getElementById("btn-cancelar-edicao-atalho").classList.add("hidden");
+      document.getElementById("btn-submit-atalho").textContent = "+ Salvar Atalho";
+      document.getElementById("btn-submit-atalho").style.background = "var(--green)";
+      document.getElementById("atalho-novo-nome").value = "";
+      document.getElementById("atalho-novo-preco").value = "";
+      popularSelectCategorias("atalho-novo-categoria", "Geral");
+      renderizarListaGerenciarAtalhos();
+    }
+
+    function salvarAtalhoForm(e) {
       e.preventDefault();
       const nome = document.getElementById("atalho-novo-nome").value.trim();
       if (!nome) return;
       const preco = parseNumeroBR(document.getElementById("atalho-novo-preco").value);
+      const categoria = document.getElementById("atalho-novo-categoria").value || "Geral";
 
-      const idx = state.catalogo.findIndex(c => c.nome.toLowerCase() === nome.toLowerCase());
-      if (idx >= 0) {
-        state.catalogo[idx] = { nome, preco };
-      } else {
-        state.catalogo.unshift({ nome, preco });
+      if (state.atalhoEditandoIndex !== null && state.catalogo[state.atalhoEditandoIndex]) {
+        state.catalogo[state.atalhoEditandoIndex] = { nome, preco, categoria };
+        salvarStorage("mf_catalogo", state.catalogo);
+        cancelarEdicaoAtalho();
+        renderizarTudo();
+        mostrarToast("Atalho \"" + nome + "\" atualizado!");
+        return;
       }
+
+      const idxExistente = state.catalogo.findIndex(c => c.nome.trim().toLowerCase() === nome.toLowerCase());
+      if (idxExistente >= 0) {
+        state.catalogo[idxExistente] = { nome, preco, categoria };
+        mostrarToast("Atalho \"" + nome + "\" atualizado (sem duplicar)!");
+      } else {
+        state.catalogo.unshift({ nome, preco, categoria });
+        mostrarToast("Atalho \"" + nome + "\" criado!");
+      }
+
       salvarStorage("mf_catalogo", state.catalogo);
-      document.getElementById("atalho-novo-nome").value = "";
-      document.getElementById("atalho-novo-preco").value = "";
-      renderizarListaGerenciarAtalhos();
+      cancelarEdicaoAtalho();
       renderizarTudo();
-      mostrarToast("Atalho \"" + nome + "\" salvo!");
     }
 
     function excluirAtalho(index) {
+      const removido = state.catalogo[index];
       state.catalogo.splice(index, 1);
+      if (state.atalhoEditandoIndex === index) {
+        cancelarEdicaoAtalho();
+      } else if (state.atalhoEditandoIndex !== null && state.atalhoEditandoIndex > index) {
+        state.atalhoEditandoIndex -= 1;
+      }
       salvarStorage("mf_catalogo", state.catalogo);
       renderizarListaGerenciarAtalhos();
       renderizarTudo();
-      mostrarToast("Atalho removido");
+      mostrarToast("Atalho \"" + (removido ? removido.nome : "") + "\" apagado");
+    }
+
+    function limparAtalhosDuplicados() {
+      const vistos = new Set();
+      const unicos = [];
+      let removidos = 0;
+
+      state.catalogo.forEach(item => {
+        const chave = (item.nome || "").trim().toLowerCase();
+        if (!chave) return;
+        if (vistos.has(chave)) {
+          removidos++;
+        } else {
+          vistos.add(chave);
+          unicos.push(item);
+        }
+      });
+
+      if (removidos === 0) {
+        mostrarToast("Nenhum atalho duplicado encontrado!");
+        return;
+      }
+
+      state.catalogo = unicos;
+      cancelarEdicaoAtalho();
+      salvarStorage("mf_catalogo", state.catalogo);
+      renderizarListaGerenciarAtalhos();
+      renderizarTudo();
+      mostrarToast(removidos + " atalho(s) duplicado(s) apagado(s)!");
     }
 
     function renderizarListaGerenciarAtalhos() {
+      const busca = (document.getElementById("busca-gerenciar-atalhos")?.value || "").trim().toLowerCase();
       document.getElementById("atalhos-contagem").textContent = "Seus Atalhos Salvos (" + state.catalogo.length + ")";
       const box = document.getElementById("lista-gerenciar-atalhos");
+      if (!box) return;
       box.innerHTML = "";
-      if (state.catalogo.length === 0) {
-        box.innerHTML = `<p style="font-size:12px; color:var(--text-muted); text-align:center; padding:12px;">Nenhum atalho cadastrado.</p>`;
+
+      const filtrados = state.catalogo
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => !busca || item.nome.toLowerCase().includes(busca) || (item.categoria || "").toLowerCase().includes(busca));
+
+      if (filtrados.length === 0) {
+        box.innerHTML = `<p style="font-size:12px; color:var(--text-muted); text-align:center; padding:12px;">Nenhum atalho encontrado.</p>`;
         return;
       }
-      state.catalogo.forEach((item, idx) => {
+
+      filtrados.forEach(({ item, idx }) => {
         const row = document.createElement("div");
-        row.className = "shortcut-manage-row";
+        row.className = "shortcut-manage-row" + (state.atalhoEditandoIndex === idx ? " editing" : "");
         row.innerHTML = `
           <div style="min-width:0; flex:1;">
-            <strong>${escapeHtml(item.nome)}</strong>
-            <span class="mono" style="color:var(--green); font-weight:700; margin-left:6px;">${formatarMoeda(item.preco)}</span>
+            <div style="font-size:10px; font-weight:800; text-transform:uppercase; color:var(--text-muted);">🏷️ ${escapeHtml(item.categoria || "Geral")}</div>
+            <div style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"><strong>${escapeHtml(item.nome)}</strong></div>
+            <span class="mono" style="color:var(--green); font-weight:800; font-size:12px;">${formatarMoeda(item.preco)}</span>
           </div>
-          <div style="display:flex; gap:6px; flex-shrink:0;">
-            <button type="button" class="btn-sm green" style="padding:4px 8px; font-size:11px;" onclick="adicionarItem('${escapeAttr(item.nome)}', 1, ${Number(item.preco)||0}, 'atalho', false); fecharModais(); mudarAba('COMPRAS');">+ Carrinho</button>
-            <button type="button" class="btn-sm red" style="padding:4px 7px; font-size:11px;" onclick="excluirAtalho(${idx})">🗑️</button>
+          <div style="display:flex; gap:5px; flex-shrink:0;">
+            <button type="button" class="btn-sm green" style="padding:5px 7px; font-size:11px;" title="Adicionar ao carrinho" onclick="adicionarItem('${escapeAttr(item.nome)}', 1, ${Number(item.preco)||0}, 'atalho', false); fecharModais(); mudarAba('COMPRAS');">+🛒</button>
+            <button type="button" class="btn-sm amber" style="padding:5px 7px; font-size:11px;" title="Editar atalho" onclick="iniciarEdicaoAtalho(${idx})">✏️</button>
+            <button type="button" class="btn-sm red" style="padding:5px 7px; font-size:11px;" title="Apagar atalho" onclick="excluirAtalho(${idx})">🗑️</button>
           </div>
         `;
         box.appendChild(row);
@@ -2607,13 +2670,13 @@ Responda APENAS JSON válido:
     }
 
     // ================= CARRINHO E CATÁLOGO =================
-    function aprenderCatalogo(nome, preco) {
+    function aprenderCatalogo(nome, preco, categoria = "Geral") {
       if (!nome || preco <= 0) return;
-      const idx = state.catalogo.findIndex(c => c.nome.toLowerCase() === nome.toLowerCase());
+      const idx = state.catalogo.findIndex(c => c.nome.trim().toLowerCase() === nome.trim().toLowerCase());
       if (idx >= 0) {
         state.catalogo[idx].preco = preco;
       } else {
-        state.catalogo.unshift({ nome, preco });
+        state.catalogo.unshift({ nome: nome.trim(), preco, categoria });
       }
       salvarStorage("mf_catalogo", state.catalogo);
       renderizarCatalogo();
@@ -2721,32 +2784,46 @@ Responda APENAS JSON válido:
     }
 
     function renderizarCatalogo() {
-      const filtro = (document.getElementById("filtro-catalogo").value || "").toLowerCase();
+      const filtro = (document.getElementById("filtro-catalogo")?.value || "").toLowerCase();
       const grid = document.getElementById("catalogo-grid");
+      if (!grid) return;
       grid.innerHTML = "";
 
-      state.catalogo
-        .filter(c => c.nome.toLowerCase().includes(filtro))
-        .slice(0, 16)
-        .forEach(item => {
-          const btn = document.createElement("button");
-          btn.className = "shortcut-btn";
-          btn.onclick = () => adicionarItem(item.nome, 1, item.preco, "atalho", false);
-          btn.innerHTML = `
+      const filtrados = state.catalogo.filter(c => {
+        const bateTexto = c.nome.toLowerCase().includes(filtro);
+        const bateCat = state.categoriaFiltroAtiva === "TODAS" ||
+          (c.categoria || "Geral").toLowerCase() === state.categoriaFiltroAtiva.toLowerCase();
+        return bateTexto && bateCat;
+      });
+
+      if (filtrados.length === 0) {
+        grid.innerHTML = `<div class="empty-box" style="grid-column: span 2; padding:14px;"><p>Nenhum atalho nesta categoria. Toque em <strong>+ Atalho</strong> para cadastrar.</p></div>`;
+        return;
+      }
+
+      filtrados.slice(0, 24).forEach(item => {
+        const btn = document.createElement("button");
+        btn.className = "shortcut-btn";
+        btn.onclick = () => adicionarItem(item.nome, 1, item.preco, "atalho", false);
+        btn.innerHTML = `
+          <div>
+            <div class="shortcut-cat-tag">${escapeHtml(item.categoria || "Geral")}</div>
             <span class="shortcut-name">${escapeHtml(item.nome)}</span>
-            <div class="shortcut-bottom">
-              <span class="shortcut-price mono">${formatarMoeda(item.preco)}</span>
-              <span class="shortcut-plus">+1</span>
-            </div>
-          `;
-          grid.appendChild(btn);
-        });
+          </div>
+          <div class="shortcut-bottom">
+            <span class="shortcut-price mono">${formatarMoeda(item.preco)}</span>
+            <span class="shortcut-plus">+1</span>
+          </div>
+        `;
+        grid.appendChild(btn);
+      });
     }
 
     function renderizarTudo() {
       renderizarNomeListaAtiva();
       renderizarFinanceiro();
       renderizarCarrinho();
+      renderizarCategoriasStrip();
       renderizarCatalogo();
       renderizarInicio();
       atualizarDisplayTimer();
@@ -2935,6 +3012,8 @@ Responda APENAS JSON válido:
       document.getElementById("novo-preco").value = "";
       document.getElementById("novo-qtd").value = "1";
       document.getElementById("novo-salvar-atalho").checked = true;
+      document.getElementById("novo-cat-wrap").classList.remove("hidden");
+      popularSelectCategorias("novo-categoria", state.categoriaFiltroAtiva !== "TODAS" ? state.categoriaFiltroAtiva : "Geral");
       document.getElementById("modal-novo").classList.remove("hidden");
       setTimeout(() => document.getElementById("novo-nome").focus(), 100);
     }
@@ -2946,14 +3025,16 @@ Responda APENAS JSON válido:
       const preco = parseNumeroBR(document.getElementById("novo-preco").value);
       const qtd = parseInt(document.getElementById("novo-qtd").value, 10) || 1;
       const salvarAtalho = document.getElementById("novo-salvar-atalho").checked;
+      const categoria = document.getElementById("novo-categoria").value || "Geral";
 
       adicionarItem(nome, qtd, preco, "digitado", false);
       if (salvarAtalho) {
-        const idx = state.catalogo.findIndex(c => c.nome.toLowerCase() === nome.toLowerCase());
+        const idx = state.catalogo.findIndex(c => c.nome.trim().toLowerCase() === nome.toLowerCase());
         if (idx >= 0) {
           if (preco > 0) state.catalogo[idx].preco = preco;
+          state.catalogo[idx].categoria = categoria;
         } else {
-          state.catalogo.unshift({ nome, preco });
+          state.catalogo.unshift({ nome, preco, categoria });
         }
         salvarStorage("mf_catalogo", state.catalogo);
         renderizarCatalogo();
@@ -2981,7 +3062,6 @@ Responda APENAS JSON válido:
       item.qtd = Math.max(1, parseInt(document.getElementById("edit-qtd").value, 10) || 1);
       salvarStorage("mf_itens", state.itens);
 
-      // Atualiza também o cache do código de barras (EAN) com o nome/preço confirmado
       if (item.ean) {
         state.eanDb[item.ean] = { nome: item.nome, preco: item.preco };
         salvarStorage("mf_ean_db", state.eanDb);
