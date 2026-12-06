@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="MarketFlash" />
-  <title>MarketFlash — Compras Rápidas & Ceia IA</title>
+  <title>MarketFlash — Compras Rápidas, Código de Barras & Ceia IA</title>
   <style>
     :root {
       --bg-page: #f1f5f9;
@@ -29,6 +29,10 @@
       --amber-dark: #b45309;
       --amber-bg: #fffbeb;
       --amber-border: #fcd34d;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --blue-bg: #eff6ff;
+      --blue-border: #93c5fd;
     }
 
     * {
@@ -358,6 +362,12 @@
       color: var(--amber-dark);
     }
 
+    .btn-sm.blue {
+      background: var(--blue-bg);
+      border-color: var(--blue-border);
+      color: var(--blue-dark);
+    }
+
     /* ================= HOME / PÁGINA INICIAL ================= */
     .hero-card {
       background: linear-gradient(135deg, #059669 0%, #047857 100%);
@@ -518,6 +528,12 @@
       color: var(--amber-dark);
     }
 
+    .ai-pill-btn.blue {
+      background: var(--blue-bg);
+      border-color: var(--blue-border);
+      color: var(--blue-dark);
+    }
+
     /* ================= BANNER VOZ / OCR ================= */
     .voice-banner {
       background: var(--red-bg);
@@ -626,6 +642,7 @@
     .badge-voz { background: var(--green-bg); color: var(--green-dark); }
     .badge-foto { background: var(--red-bg); color: var(--red); }
     .badge-ia { background: var(--amber-bg); color: var(--amber-dark); }
+    .badge-ean { background: var(--blue-bg); color: var(--blue-dark); }
     .badge-manual { background: #e2e8f0; color: #334155; }
 
     .cart-item-meta {
@@ -768,6 +785,51 @@
       border-radius: 6px;
     }
 
+    /* ================= SCANNER CÓDIGO DE BARRAS ================= */
+    .scanner-viewport {
+      position: relative;
+      width: 100%;
+      height: 210px;
+      background: #0f172a;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scanner-viewport video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .scanner-laser {
+      position: absolute;
+      left: 12%;
+      right: 12%;
+      top: 50%;
+      height: 2px;
+      background: #ef4444;
+      box-shadow: 0 0 8px #ef4444;
+      animation: scanMove 2s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes scanMove {
+      0%, 100% { transform: translateY(-38px); }
+      50% { transform: translateY(38px); }
+    }
+
+    .scanner-guide-box {
+      position: absolute;
+      inset: 24px 10%;
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
     /* ================= HISTÓRICO ================= */
     .filter-box {
       background: var(--bg-soft);
@@ -876,16 +938,16 @@
     .bottom-inner {
       width: 100%;
       max-width: 480px;
-      padding: 10px 14px max(14px, env(safe-area-inset-bottom));
+      padding: 10px 12px max(14px, env(safe-area-inset-bottom));
       background: linear-gradient(to top, #ffffff 82%, rgba(255, 255, 255, 0));
       display: flex;
-      gap: 8px;
+      gap: 6px;
       pointer-events: auto;
     }
 
     .btn-dock-sec {
       height: 54px;
-      padding: 0 12px;
+      padding: 0 9px;
       border-radius: 14px;
       background: #fff;
       border: 2px solid var(--border-strong);
@@ -898,11 +960,18 @@
       justify-content: center;
       gap: 2px;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .btn-dock-sec.cam {
       border-color: var(--green);
       color: var(--green-dark);
+    }
+
+    .btn-dock-sec.ean {
+      border-color: var(--blue);
+      color: var(--blue-dark);
+      background: var(--blue-bg);
     }
 
     .btn-dock-voice {
@@ -912,12 +981,12 @@
       border-radius: 14px;
       background: var(--green);
       color: #fff;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
     }
@@ -1176,7 +1245,7 @@
       <div class="hero-card">
         <div class="hero-kicker">Pronto para ir ao mercado?</div>
         <div class="hero-title">Nova Lista de Compras</div>
-        <div class="hero-desc">Dê um nome à sua compra, defina o limite da carteira e registre os itens por voz, foto ou atalhos.</div>
+        <div class="hero-desc">Dê um nome à sua compra, defina o limite da carteira e registre os itens por código de barras, voz, foto ou atalhos.</div>
         <div class="hero-actions">
           <button class="btn-hero-main" onclick="abrirModalNovaLista()">+ Nova Lista</button>
           <button class="btn-hero-sec" onclick="abrirModalCarteira()">💳 Carteira</button>
@@ -1250,6 +1319,7 @@
     <main id="view-compras" class="main hidden">
       <!-- Barra Rápida de Ferramentas Inteligentes -->
       <div class="ai-tools-strip">
+        <button class="ai-pill-btn blue" onclick="abrirModalBarcode()">📊 Ler Cód. Barras</button>
         <button class="ai-pill-btn festive" onclick="abrirModalCeiaIA()">🎄 Chef Ceia IA</button>
         <button class="ai-pill-btn amber" onclick="abrirModalRaioX()">⚖️ Raio-X R$/kg</button>
         <button class="ai-pill-btn" onclick="abrirModalGerenciarAtalhos()">⚡ + Atalho</button>
@@ -1272,7 +1342,7 @@
 
       <div id="carrinho-vazio" class="empty-box">
         <h3>Carrinho vazio</h3>
-        <p>Fale no microfone, fotografe a etiqueta, use o <strong>Chef Ceia IA</strong> ou toque em um atalho rápido abaixo.</p>
+        <p>Leia o <strong>código de barras</strong>, fale no microfone, fotografe a etiqueta ou toque em um atalho rápido abaixo.</p>
       </div>
 
       <div id="carrinho-lista" class="cart-list"></div>
@@ -1330,6 +1400,13 @@
       </div>
 
       <div class="filter-box" style="padding: 16px;">
+        <h3 style="font-size:14px; font-weight:800; margin-bottom:4px;">📊 Base Local de Códigos de Barras (EAN)</h3>
+        <p id="status-ean-cache" style="font-size:12px; color:var(--text-muted);">
+          Produtos lidos via API Open Food Facts ficam salvos no aparelho com seu último preço.
+        </p>
+      </div>
+
+      <div class="filter-box" style="padding: 16px;">
         <div class="section-header" style="margin-bottom:6px;">
           <h3 style="font-size:14px; font-weight:800;">⚡ Atalhos de 1 Toque</h3>
           <button class="btn-sm green" onclick="abrirModalGerenciarAtalhos()">Gerenciar</button>
@@ -1344,19 +1421,52 @@
     <div id="bottom-dock" class="bottom-bar hidden">
       <div class="bottom-inner">
         <input id="input-foto" type="file" accept="image/*" capture="environment" class="hidden" onchange="processarFoto(event)" />
+        <button class="btn-dock-sec ean" onclick="abrirModalBarcode()">
+          <span style="font-size:17px;">📊</span>
+          <span>Barras</span>
+        </button>
         <button class="btn-dock-sec cam" onclick="document.getElementById('input-foto').click()">
-          <span style="font-size:18px;">📷</span>
+          <span style="font-size:17px;">📷</span>
           <span>Etiqueta</span>
         </button>
         <button class="btn-dock-sec" onclick="abrirModalNovo()">
-          <span style="font-size:18px;">⌨️</span>
+          <span style="font-size:17px;">⌨️</span>
           <span>Digitar</span>
         </button>
         <button id="btn-voz" class="btn-dock-voice" onclick="alternarVoz()">
           <span>🎙️</span>
-          <span id="btn-voz-label">Falar Item</span>
+          <span id="btn-voz-label">Falar</span>
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LEITOR DE CÓDIGO DE BARRAS (API OPEN FOOD FACTS) ==================== -->
+  <div id="modal-barcode" class="modal-backdrop hidden" onclick="if(event.target===this) fecharModais()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="modal-title">📊 Leitor de Código de Barras</span>
+        <button type="button" class="btn-close" onclick="fecharModais()">✕</button>
+      </div>
+
+      <div id="scanner-box" class="scanner-viewport">
+        <video id="barcode-video" autoplay playsinline muted></video>
+        <div class="scanner-guide-box"></div>
+        <div class="scanner-laser"></div>
+        <div id="scanner-overlay-msg" style="position:absolute; bottom:8px; left:10px; right:10px; background:rgba(15,23,42,0.8); color:#fff; font-size:11px; font-weight:700; text-align:center; padding:5px 8px; border-radius:8px;">
+          Aponte a câmera para o código de barras (EAN)
+        </div>
+      </div>
+
+      <form onsubmit="consultarCodigoBarrasManual(event)">
+        <label class="field-label">Ou digite o código de barras (EAN)</label>
+        <div style="display:flex; gap:8px;">
+          <input id="input-ean-manual" class="field-input mono" type="text" inputmode="numeric" placeholder="Ex: 7891000100103" style="margin-bottom:0; flex:1;" />
+          <button id="btn-buscar-ean" type="submit" class="btn-primary" style="width:auto; padding:11px 16px;">Buscar</button>
+        </div>
+      </form>
+
+      <div id="ean-status-box" class="hidden" style="margin-top:12px; padding:10px 12px; border-radius:12px; font-size:12px; font-weight:700; background:var(--blue-bg); color:var(--blue-dark); border:1px solid var(--blue-border);"></div>
     </div>
   </div>
 
@@ -1662,6 +1772,7 @@
       nomeListaAtiva: localStorage.getItem("mf_nome_lista_ativa") || nomePadraoData(),
       itens: lerStorage("mf_itens", []),
       catalogo: lerStorage("mf_catalogo", CATALOGO_INICIAL),
+      eanDb: lerStorage("mf_ean_db", {}),
       historico: lerStorage("mf_historico", []),
       limiteCarteira: parseFloat(localStorage.getItem("mf_carteira")) || 300.00,
       timer: lerStorage("mf_timer_v2", { status: "PARADO", acumuladoSeg: 0, inicioSegmentoTs: null }),
@@ -1676,6 +1787,9 @@
     };
 
     let recognition = null;
+    let scannerStream = null;
+    let scannerTimer = null;
+    let scannerOcupado = false;
 
     function formatarMoeda(v) {
       return "R$ " + Number(v || 0).toFixed(2).replace(".", ",");
@@ -1718,6 +1832,129 @@
       if (!resp.ok) throw new Error("Falha na API Gemini");
       const data = await resp.json();
       return data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    }
+
+    // ================= LEITOR DE CÓDIGO DE BARRAS + API OPEN FOOD FACTS =================
+    function pararScannerCamera() {
+      if (scannerTimer) {
+        clearInterval(scannerTimer);
+        scannerTimer = null;
+      }
+      if (scannerStream) {
+        scannerStream.getTracks().forEach(t => t.stop());
+        scannerStream = null;
+      }
+      const video = document.getElementById("barcode-video");
+      if (video) video.srcObject = null;
+    }
+
+    async function abrirModalBarcode() {
+      document.getElementById("input-ean-manual").value = "";
+      document.getElementById("ean-status-box").classList.add("hidden");
+      document.getElementById("modal-barcode").classList.remove("hidden");
+      scannerOcupado = false;
+
+      const scannerBox = document.getElementById("scanner-box");
+      const overlayMsg = document.getElementById("scanner-overlay-msg");
+
+      if (!("BarcodeDetector" in window) || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        scannerBox.classList.add("hidden");
+        setTimeout(() => document.getElementById("input-ean-manual").focus(), 100);
+        return;
+      }
+
+      scannerBox.classList.remove("hidden");
+      overlayMsg.textContent = "Iniciando câmera...";
+
+      try {
+        scannerStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" } },
+          audio: false
+        });
+        const video = document.getElementById("barcode-video");
+        video.srcObject = scannerStream;
+        await video.play();
+
+        overlayMsg.textContent = "Aponte a câmera para o código de barras (EAN)";
+        const detector = new BarcodeDetector({
+          formats: ["ean_13", "ean_8", "upc_a", "upc_e", "code_128"]
+        });
+
+        scannerTimer = setInterval(async () => {
+          if (scannerOcupado || video.readyState < 2) return;
+          try {
+            const barcodes = await detector.detect(video);
+            if (barcodes && barcodes.length > 0 && barcodes[0].rawValue) {
+              scannerOcupado = true;
+              const code = barcodes[0].rawValue.trim();
+              if (navigator.vibrate) navigator.vibrate(80);
+              pararScannerCamera();
+              await processarCodigoEAN(code);
+            }
+          } catch (e) {}
+        }, 350);
+      } catch (err) {
+        scannerBox.classList.add("hidden");
+        setTimeout(() => document.getElementById("input-ean-manual").focus(), 100);
+      }
+    }
+
+    async function consultarCodigoBarrasManual(e) {
+      e.preventDefault();
+      const code = document.getElementById("input-ean-manual").value.replace(/\D/g, "").trim();
+      if (!code) return;
+      pararScannerCamera();
+      await processarCodigoEAN(code);
+    }
+
+    async function processarCodigoEAN(ean) {
+      const statusBox = document.getElementById("ean-status-box");
+      const btnBuscar = document.getElementById("btn-buscar-ean");
+      statusBox.classList.remove("hidden");
+      statusBox.textContent = "🔍 Consultando EAN " + ean + " na base de produtos...";
+      btnBuscar.disabled = true;
+
+      try {
+        // 1. Verifica primeiro no histórico local (já tem nome + último preço pago)
+        if (state.eanDb[ean]) {
+          const salvo = state.eanDb[ean];
+          fecharModais();
+          adicionarItem(salvo.nome, 1, Number(salvo.preco) || 0, "ean", true, ean);
+          mostrarToast("📦 " + salvo.nome + " (EAN reconhecido)");
+          return;
+        }
+
+        // 2. Consulta API pública Open Food Facts
+        const resp = await fetch("https://world.openfoodfacts.org/api/v2/product/" + encodeURIComponent(ean) + ".json");
+        let nomeEncontrado = "";
+        if (resp.ok) {
+          const json = await resp.json();
+          if (json && json.status === 1 && json.product) {
+            const p = json.product;
+            const nomeBase = p.product_name_pt || p.product_name || p.generic_name_pt || p.generic_name || "";
+            const marca = p.brands ? p.brands.split(",")[0].trim() : "";
+            const qtdEmb = p.quantity ? " " + p.quantity.trim() : "";
+            if (nomeBase) {
+              nomeEncontrado = (nomeBase + (marca && !nomeBase.toLowerCase().includes(marca.toLowerCase()) ? " " + marca : "") + qtdEmb).trim();
+            }
+          }
+        }
+
+        if (!nomeEncontrado) {
+          nomeEncontrado = "Produto EAN " + ean;
+        }
+
+        state.eanDb[ean] = { nome: nomeEncontrado, preco: 0 };
+        salvarStorage("mf_ean_db", state.eanDb);
+
+        fecharModais();
+        adicionarItem(nomeEncontrado, 1, 0, "ean", true, ean);
+      } catch (err) {
+        fecharModais();
+        adicionarItem("Produto EAN " + ean, 1, 0, "ean", true, ean);
+      } finally {
+        btnBuscar.disabled = false;
+      }
     }
 
     // ================= CRONÔMETRO =================
@@ -1805,6 +2042,9 @@
         document.getElementById("status-gemini-key").textContent = state.geminiKey.trim()
           ? "Status: Gemini Flash Ativo (4 Recursos de IA Liberados)"
           : "Status: Modo Offline Inteligente Ativo (Cole sua chave acima para IA generativa completa)";
+        const qtdEan = Object.keys(state.eanDb || {}).length;
+        document.getElementById("status-ean-cache").textContent =
+          qtdEan + " produto(s) com código de barras memorizados neste aparelho.";
       }
     }
 
@@ -2109,7 +2349,6 @@ Responda APENAS JSON válido no formato:
       if (!semPassas) {
         base.splice(4, 0, { nome: "Uva-Passa Preta 200g", qtd: 1, preco: 6.90 });
       }
-      // Ajusta quantidades para caber no orçamento
       let total = base.reduce((a, b) => a + b.preco * b.qtd, 0);
       while (total > orcamento && base.length > 4) {
         base.pop();
@@ -2273,7 +2512,7 @@ Responda APENAS JSON válido:
         return;
       }
 
-      const unitA = (pa / wa) * 1000; // preço por kg ou L
+      const unitA = (pa / wa) * 1000;
       const unitB = (pb / wb) * 1000;
       box.classList.remove("hidden");
 
@@ -2380,14 +2619,15 @@ Responda APENAS JSON válido:
       renderizarCatalogo();
     }
 
-    function adicionarItem(nome, qtd = 1, preco = 0, origem = "manual", abrirAjusteSeZero = true) {
+    function adicionarItem(nome, qtd = 1, preco = 0, origem = "manual", abrirAjusteSeZero = true, ean = null) {
       if (state.timer.status === "PARADO") iniciarTimer();
       const novo = {
         id: Date.now().toString() + Math.random().toString(36).slice(2, 6),
         nome: nome.trim() || "Item",
         qtd: Math.max(1, parseInt(qtd, 10) || 1),
         preco: Number(preco) || 0,
-        origem
+        origem,
+        ean: ean || null
       };
       state.itens.unshift(novo);
       salvarStorage("mf_itens", state.itens);
@@ -2440,8 +2680,19 @@ Responda APENAS JSON válido:
         const div = document.createElement("div");
         div.className = "cart-item";
 
-        const badgeClass = item.origem === "voz" ? "badge-voz" : (item.origem === "foto" ? "badge-foto" : (item.origem === "ia" ? "badge-ia" : "badge-manual"));
-        const badgeTxt = item.origem === "voz" ? "VOZ" : (item.origem === "foto" ? "FOTO" : (item.origem === "ia" ? "IA" : (item.origem === "digitado" ? "DIGITADO" : "")));
+        const badgeClass =
+          item.origem === "voz" ? "badge-voz" :
+          item.origem === "foto" ? "badge-foto" :
+          item.origem === "ia" ? "badge-ia" :
+          item.origem === "ean" ? "badge-ean" : "badge-manual";
+
+        const badgeTxt =
+          item.origem === "voz" ? "VOZ" :
+          item.origem === "foto" ? "FOTO" :
+          item.origem === "ia" ? "IA" :
+          item.origem === "ean" ? "EAN" :
+          (item.origem === "digitado" ? "DIGITADO" : "");
+
         const precoHtml = item.preco > 0
           ? `<span class="price-unit mono">${formatarMoeda(item.preco)} un</span>`
           : `<span class="price-zero">Tocar p/ pôr preço</span>`;
@@ -2569,7 +2820,7 @@ Responda APENAS JSON válido:
         document.getElementById("voice-banner").classList.remove("hidden");
         document.getElementById("voice-live-text").textContent = 'Ouvindo... Ex: "Dois leites seis e cinquenta"';
         document.getElementById("btn-voz").classList.add("recording");
-        document.getElementById("btn-voz-label").textContent = "Concluir Voz";
+        document.getElementById("btn-voz-label").textContent = "Concluir";
       };
 
       recognition.onresult = (e) => {
@@ -2594,7 +2845,7 @@ Responda APENAS JSON válido:
         state.ouvindo = false;
         document.getElementById("voice-banner").classList.add("hidden");
         document.getElementById("btn-voz").classList.remove("recording");
-        document.getElementById("btn-voz-label").textContent = "Falar Item";
+        document.getElementById("btn-voz-label").textContent = "Falar";
 
         if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
           alert("Permissão de microfone bloqueada. No iPhone, abra pelo Safari em um link HTTPS (ex: Vercel) e toque em Permitir Microfone.");
@@ -2607,7 +2858,7 @@ Responda APENAS JSON válido:
         state.ouvindo = false;
         document.getElementById("voice-banner").classList.add("hidden");
         document.getElementById("btn-voz").classList.remove("recording");
-        document.getElementById("btn-voz-label").textContent = "Falar Item";
+        document.getElementById("btn-voz-label").textContent = "Falar";
 
         if (ultimoTextoCapturado && !itemJaAdicionado) {
           itemJaAdicionado = true;
@@ -2675,6 +2926,7 @@ Responda APENAS JSON válido:
 
     // ================= MODAIS =================
     function fecharModais() {
+      pararScannerCamera();
       document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.add("hidden"));
     }
 
@@ -2728,6 +2980,13 @@ Responda APENAS JSON válido:
       item.preco = parseNumeroBR(document.getElementById("edit-preco").value);
       item.qtd = Math.max(1, parseInt(document.getElementById("edit-qtd").value, 10) || 1);
       salvarStorage("mf_itens", state.itens);
+
+      // Atualiza também o cache do código de barras (EAN) com o nome/preço confirmado
+      if (item.ean) {
+        state.eanDb[item.ean] = { nome: item.nome, preco: item.preco };
+        salvarStorage("mf_ean_db", state.eanDb);
+      }
+
       if (item.preco > 0) aprenderCatalogo(item.nome, item.preco);
       fecharModais();
       renderizarTudo();
